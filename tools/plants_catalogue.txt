@@ -1,0 +1,157 @@
+# Latin name | English | Polish | German | days | moisture | light | winter factor (optional)
+[SUCCULENT]
+Crassula ovata|Jade plant|Grubosz jajowaty, drzewko szczęścia|Geldbaum, Pfennigbaum|14
+Crassula perforata|String of buttons|Grubosz dziurkowany|Felsen-Dickblatt|14
+Aloe vera|Aloe vera|Aloes zwyczajny|Echte Aloe|17
+Aloe aristata|Lace aloe|Aloes ościsty|Grannen-Aloe|15
+Haworthia cooperi|Window haworthia|Haworsja Coopera|Fenster-Haworthie|15|1|B
+Haworthiopsis attenuata|Zebra haworthia|Haworsja pasiasta|Zebra-Haworthie|16|1|B
+Haworthiopsis fasciata|Zebra plant|Haworsja wstęgowata|Zebra-Haworthie, gestreift|16|1|B
+Gasteria bicolor|Lawyer's tongue|Gasteria dwubarwna|Zweifarbige Gasterie|16|1|B
+Sansevieria trifasciata|Snake plant, mother-in-law's tongue|Sansewieria gwinejska, wężownica|Bogenhanf, Schwiegermutterzunge|21|1|M
+Dracaena angolensis|Cylindrical snake plant, Sansevieria cylindrica|Sansewieria cylindryczna|Zylindrischer Bogenhanf|21|1|M
+Portulacaria afra|Elephant bush|Portulakaria afrykańska|Elefantenbusch|14
+Echeveria elegans|Mexican snowball|Eszeweria wytworna|Elegante Echeverie|14
+Echeveria agavoides|Lipstick echeveria|Eszeweria agawowa|Agaven-Echeverie|14
+Sedum morganianum|Burro's tail|Rozchodnik Morgana|Affenschaukel|14
+Sedum rubrotinctum|Jelly bean plant|Rozchodnik czerwonawy|Rotgefärbte Fetthenne|13
+Curio rowleyanus|String of pearls|Starzec Rowleya, sznur pereł|Erbsenpflanze, Perlenkette|12|1|B
+Curio radicans|String of bananas|Starzec pnący, sznur bananów|Bananenkette|12|1|B
+Ceropegia woodii|String of hearts|Ceropegia Wooda, sznur serc|Leuchterblume, Herzkette|13|1|B
+Kalanchoe tomentosa|Panda plant|Kalanchoe omszone, żyworódka omszona|Katzenohr|16
+Kalanchoe daigremontiana|Mother of thousands|Żyworódka Daigremonta|Brutblatt|15
+Lithops lesliei|Living stones|Żywe kamienie, litops Lesliego|Lebende Steine|28|1|S|1.8
+Pleiospilos nelii|Split rock|Plejosilos Neliego, żywy granit|Lebender Granit|25|1|S|1.8
+Adromischus cooperi|Plover eggs|Adromischus Coopera|Gefleckter Adromischus|16
+Aeonium arboreum|Tree aeonium|Eonium drzewiaste|Baum-Aeonium|12|2|S|1.0
+Beaucarnea recurvata|Ponytail palm|Nolina wygięta, stopa słonia|Elefantenfuß|19|1|B
+[TROPICAL]
+Monstera deliciosa|Swiss cheese plant|Monstera dziurawa|Köstliches Fensterblatt|8
+Monstera adansonii|Swiss cheese vine|Monstera Adansona|Affenmaske, schiefes Fensterblatt|7
+Epipremnum aureum|Golden pothos, devil's ivy|Epipremnum złociste|Goldene Efeutute|8
+Epipremnum pinnatum|Dragon-tail pothos|Epipremnum pierzaste|Gefiederte Efeutute|8
+Scindapsus pictus|Satin pothos|Scindapsus pstry|Gefleckte Efeutute|9
+Philodendron hederaceum|Heartleaf philodendron|Filodendron pnący|Kletter-Philodendron|8
+Philodendron erubescens|Blushing philodendron|Filodendron czerwieniejący|Rötlicher Philodendron|8
+Philodendron gloriosum|Creeping velvet philodendron|Filodendron wspaniały|Samtschopf-Philodendron|7
+Rhaphidophora tetrasperma|Mini monstera|Rafidofora czteronasienna, mini monstera|Mini-Monstera|7
+Zamioculcas zamiifolia|ZZ plant|Zamiokulkas zamiolistny|Glücksfeder|22|1|M|1.4
+Ficus elastica|Rubber plant|Figowiec sprężysty|Gummibaum|10
+Ficus lyrata|Fiddle-leaf fig|Figowiec lirolistny, fikus dębolistny|Geigenfeige|9
+Ficus benjamina|Weeping fig|Figowiec Benjamina|Birkenfeige|8
+Ficus pumila|Creeping fig|Figowiec pnący|Kletterfeige|5|3
+Ficus microcarpa|Ginseng ficus|Figowiec drobnoowocowy, fikus bonsai|Ginseng-Feige|8
+Peperomia obtusifolia|Baby rubber plant|Peperomia tępolistna|Stumpfblättriger Zwergpfeffer|12|2|B|1.3
+Peperomia caperata|Emerald ripple peperomia|Peperomia kędzierzawa|Runzeliger Zwergpfeffer|9
+Peperomia argyreia|Watermelon peperomia|Peperomia srebrzysta, arbuzowa|Wassermelonen-Peperomie|8
+Peperomia rotundifolia|Trailing jade peperomia|Peperomia okrągłolistna|Rundblättriger Zwergpfeffer|9
+Tradescantia zebrina|Inch plant|Trzykrotka pasiasta|Zebra-Ampelkraut|7
+Tradescantia pallida|Purple heart|Trzykrotka purpurowa|Purpurblättrige Dreimasterblume|7|2|S
+Tradescantia fluminensis|Small-leaf spiderwort|Trzykrotka wężykowata|Weißblütige Dreimasterblume|7
+Goeppertia orbifolia|Round-leaf calathea|Kalatea okrągłolistna|Rundblättrige Korbmarante|5|3
+Goeppertia makoyana|Peacock calathea|Kalatea Makoya|Pfauen-Korbmarante|5|3
+Goeppertia lancifolia|Rattlesnake calathea|Kalatea lancetolistna|Lanzenblättrige Korbmarante|5|3
+Goeppertia roseopicta|Rose-painted calathea|Kalatea różowokropkowana|Rosen-Korbmarante|5|3
+Maranta leuconeura|Prayer plant|Maranta biało unerwiona|Pfeilwurz, Gebetspflanze|5|3
+Ctenanthe burle-marxii|Fishbone prayer plant|Ktenante Burle-Marxa|Fischgrätenpflanze|5|3
+Stromanthe thalia|Triostar stromanthe|Stromante krwista|Stromanthe, Blutmarante|5|3
+Chlorophytum comosum|Spider plant|Zielistka Sternberga|Grünlilie|8
+Aglaonema commutatum|Chinese evergreen|Aglaonema zmienna|Kolbenfaden|9|2|L
+Dieffenbachia seguine|Dumb cane|Difenbachia Seguine|Dieffenbachie|7
+Syngonium podophyllum|Arrowhead plant|Zroślicha stopowcowa|Purpurtute|7
+Alocasia zebrina|Zebra elephant ear|Alokazja zebrina|Zebra-Alokasie|6
+Alocasia amazonica|African mask plant|Alokazja amazońska|Amazonas-Pfeilblatt|6
+Dracaena fragrans|Corn plant|Dracena wonna|Duftender Drachenbaum|11|2|M
+Dracaena marginata|Madagascar dragon tree|Dracena obrzeżona|Gerandeter Drachenbaum|11
+Yucca gigantea|Spineless yucca|Jukka gwatemalska|Riesen-Palmlilie|13|1|B|1.4
+Chamaedorea elegans|Parlor palm|Chamedora wytworna|Bergpalme|7|2|M
+Pilea peperomioides|Chinese money plant|Pilea peperomiowata, pieniążek|Ufopflanze, Chinesischer Geldbaum|8
+[FERN]
+Nephrolepis exaltata|Boston fern|Nefrolepis wyniosły|Aufrechter Schwertfarn|5
+Nephrolepis cordifolia|Tuberous sword fern|Nefrolepis sercolistny|Herzblättriger Schwertfarn|5
+Adiantum raddianum|Delta maidenhair fern|Adiantum klinowate|Haarfarn, Frauenhaarfarn|4
+Adiantum capillus-veneris|Southern maidenhair fern|Adiantum włosy Wenery|Venushaar|4
+Asplenium nidus|Bird's nest fern|Zanokcica gniazdowa|Nestfarn|6
+Asplenium antiquum|Japanese bird's nest fern|Zanokcica japońska|Japanischer Nestfarn|6
+Asplenium bulbiferum|Hen and chicken fern|Zanokcica żyworodna|Brutfarn|5
+Platycerium bifurcatum|Staghorn fern|Płaskla łosioroga, łosie rogi|Geweihfarn|8|2|B
+Phlebodium aureum|Blue star fern|Flebodium złociste|Goldtüpfelfarn|6
+Davallia fejeensis|Rabbit's foot fern|Dawalia fidżyjska, królicza łapka|Hasenfußfarn|6|2|B
+Pteris cretica|Cretan brake fern|Orliczka kreteńska|Kretischer Saumfarn|5
+Pellaea rotundifolia|Button fern|Ciemnotka okrągłolistna|Rundblättriger Pelzfarn|6|2|B
+Cyrtomium falcatum|Japanese holly fern|Cyrtomium sierpowate|Sichelfarn|6
+Microsorum punctatum|Fish-tail fern|Mikrozorium kropkowane|Punktfarn|6
+Blechnum gibbum|Silver lady fern|Podrzeń garbaty|Zwerg-Baumfarn|5
+[CACTUS]
+Echinocactus grusonii|Golden barrel cactus|Echinokaktus Grusona, fotel teściowej|Goldkugelkaktus, Schwiegermutterstuhl|21
+Opuntia microdasys|Bunny ears cactus|Opuncja drobnokolczasta|Hasenohrkaktus|19
+Opuntia ficus-indica|Prickly pear|Opuncja figowa|Feigenkaktus|20
+Mammillaria elongata|Ladyfinger cactus|Mammillaria wydłużona|Goldwarzenkaktus|18
+Mammillaria gracilis|Thimble cactus|Mammillaria drobna, naparstek|Fingerhutkaktus|18
+Mammillaria bocasana|Powder puff cactus|Mammillaria z Bocas|Wolliger Warzenkaktus|18
+Mammillaria plumosa|Feather cactus|Mammillaria pierzasta|Federkaktus|21
+Gymnocalycium mihanovichii|Moon cactus|Gymnokalicjum Michanowicza, kaktus księżycowy|Erdbeerkaktus, Mondkaktus|15|1|B|1.4
+Astrophytum myriostigma|Bishop's cap cactus|Astrofytum wielokropkowe, czapka biskupa|Bischofsmütze|21
+Astrophytum asterias|Sand dollar cactus|Astrofytum gwiaździste|Seeigelkaktus|22
+Echinopsis oxygona|Easter lily cactus|Echinopsis ostrokanciasty|Seeigelkaktus, Bauernkaktus|18
+Echinopsis chamaecereus|Peanut cactus|Chamecereus, kaktus orzeszkowy|Erdnusskaktus|17
+Rebutia minuscula|Crown cactus|Rebucja drobna|Zwergkaktus|17
+Parodia leninghausii|Golden ball cactus|Parodia Leninghausa|Goldsäulenkaktus|19
+Cereus repandus|Peruvian apple cactus|Cereus peruwiański|Peruanischer Säulenkaktus|22
+Schlumbergera truncata|Thanksgiving cactus|Szlumbergera ucięta, grudnik|Weihnachtskaktus, Schlumbergera|8|2|B|1.0
+Rhipsalidopsis gaertneri|Easter cactus|Wielkanocnik, kaktus wielkanocny|Osterkaktus|9|2|B|1.15
+Rhipsalis baccifera|Mistletoe cactus|Patyczak, ripsalis jagodowy|Mistelkaktus|9|2|B|1.15
+Disocactus anguliger|Fishbone cactus|Kaktus zygzak, epifilum ząbkowane|Sägeblattkaktus|9|2|B|1.15
+Epiphyllum oxypetalum|Queen of the night orchid cactus|Epifilum ostropłatkowe|Königin der Nacht, Blattkaktus|10|2|B|1.2
+[HERB]
+Ocimum basilicum|Sweet basil|Bazylia pospolita|Basilikum|3
+Ocimum tenuiflorum|Holy basil, tulsi|Bazylia azjatycka, tulsi|Indisches Basilikum, Tulsi|3
+Mentha spicata|Spearmint|Mięta zielona|Grüne Minze|4
+Mentha × piperita|Peppermint|Mięta pieprzowa|Pfefferminze|4
+Petroselinum crispum|Parsley|Pietruszka zwyczajna|Petersilie|4
+Coriandrum sativum|Cilantro, coriander|Kolendra siewna|Koriander|4
+Anethum graveolens|Dill|Koper ogrodowy|Dill|4
+Allium schoenoprasum|Chives|Szczypiorek|Schnittlauch|4
+Allium tuberosum|Garlic chives|Czosnek bulwiasty, szczypiorek czosnkowy|Knoblauch-Schnittlauch|4
+Salvia rosmarinus|Rosemary|Rozmaryn lekarski|Rosmarin|7|2|S|1.3
+Salvia officinalis|Common sage|Szałwia lekarska|Echter Salbei|7|2|S|1.3
+Thymus vulgaris|Common thyme|Tymianek właściwy|Echter Thymian|7|2|S|1.3
+Thymus × citriodorus|Lemon thyme|Tymianek cytrynowy|Zitronenthymian|6|2|S|1.3
+Origanum vulgare|Oregano|Lebiodka pospolita, oregano|Oregano, Dost|6|2
+Origanum majorana|Sweet marjoram|Majeranek ogrodowy|Majoran|6|2
+Melissa officinalis|Lemon balm|Melisa lekarska|Zitronenmelisse|4
+Cymbopogon citratus|Lemongrass|Palczatka cytrynowa, trawa cytrynowa|Zitronengras|4
+Laurus nobilis|Bay laurel|Wawrzyn szlachetny, liść laurowy|Echter Lorbeer|7|2|S|1.3
+Artemisia dracunculus|Tarragon|Bylica estragon, estragon|Estragon|5|2
+Anthriscus cerefolium|Chervil|Trybula ogrodowa|Gartenkerbel|4|3|B
+[FLOWERING]
+Streptocarpus ionanthus|African violet, Saintpaulia|Sępolia fiołkowa, fiołek afrykański|Usambaraveilchen|6
+Streptocarpus rexii|Cape primrose|Skrętnik królewski|Kap-Drehfrucht|6
+Phalaenopsis amabilis|Moon orchid, moth orchid|Falenopsis przyjemny, ćmówka|Schmetterlingsorchidee|8|2
+Dendrobium nobile|Noble dendrobium orchid|Dendrobium szlachetne|Edle Dendrobium-Orchidee|8|2|B|1.5
+Cymbidium ensifolium|Sword-leaf cymbidium|Cymbidium mieczolistne|Schwertblättrige Kahnlippe|7
+Ludisia discolor|Jewel orchid|Ludisia dwubarwna, storczyk klejnotowy|Juwelorchidee|6|3
+Spathiphyllum wallisii|Peace lily|Skrzydłokwiat Wallisa|Einblatt, Friedenslilie|6|3|M
+Anthurium andraeanum|Flamingo flower|Anturium Andrego|Große Flamingoblume|7
+Anthurium scherzerianum|Pigtail flamingo flower|Anturium Scherzera|Kleine Flamingoblume|7
+Hoya carnosa|Wax plant|Hoja różowa, woskownica|Wachsblume, Porzellanblume|10|2|B|1.3
+Hoya bella|Miniature wax plant|Hoja piękna|Kleine Wachsblume|8
+Hoya kerrii|Sweetheart hoya|Hoja kerri, hoja sercowata|Herzblatt-Hoya|13|2|B|1.3
+Kalanchoe blossfeldiana|Flaming Katy|Kalanchoe Blossfelda|Flammendes Käthchen|12|1|B|1.4
+Begonia maculata|Polka dot begonia|Begonia plamista|Forellenbegonie|7
+Begonia rex|Rex begonia|Begonia królewska|Königsbegonie|6
+Begonia semperflorens|Wax begonia|Begonia stale kwitnąca|Eisbegonie|6
+Cyclamen persicum|Florist's cyclamen|Cyklamen perski|Zimmer-Alpenveilchen|5|3|B|1.0
+Sinningia speciosa|Florist's gloxinia|Syningia okazała, gloksynia|Zimmergloxinie|6
+Hippeastrum puniceum|Amaryllis, scarlet lily|Zwartnica, amarylis|Ritterstern|7
+Clivia miniata|Bush lily|Kliwia cynobrowa|Klivie, Riemenblatt|10|2|B|1.5
+Jasminum polyanthum|Pink jasmine|Jaśmin kwiecisty|Vielblütiger Jasmin|5
+Hibiscus rosa-sinensis|Chinese hibiscus|Ketmia róża chińska|Chinesischer Roseneibisch|5|3|S
+Pelargonium zonale|Zonal geranium|Pelargonia pasiasta, rabatowa|Zonal-Pelargonie|7|2|S|1.4
+Impatiens walleriana|Busy Lizzie|Niecierpek Waleriana|Fleißiges Lieschen|4|3
+Abutilon pictum|Flowering maple|Zaślaz malowany, klonik pokojowy|Schönmalve, Zimmerahorn|5
+Aeschynanthus radicans|Lipstick plant|Eszynantus ukorzeniający się|Schamblume|7
+Nematanthus gregarius|Goldfish plant|Nematanthus, złota rybka|Kussmäulchen|7
+Aphelandra squarrosa|Zebra plant|Afelandra stercząca|Zebrapflanze, Glanzkölbchen|5|3
+Guzmania lingulata|Scarlet star bromeliad|Guzmania języczkowata|Zungen-Guzmanie|8
+Vriesea splendens|Flaming sword bromeliad|Frizea lśniąca|Flammendes Schwert|8

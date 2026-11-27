@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SoilSense" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#151B16</item>
+        <item name="android:colorAccent">#A9D4A2</item>
+    </style>
+</resources>

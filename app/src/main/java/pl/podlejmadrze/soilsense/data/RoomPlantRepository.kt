@@ -1,0 +1,145 @@
+package pl.podlejmadrze.soilsense.data
+
+import androidx.room.withTransaction
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
+import pl.podlejmadrze.soilsense.domain.AdaptiveWateringCalculator
+import pl.podlejmadrze.soilsense.domain.AddPlantResult
+import pl.podlejmadrze.soilsense.domain.Hemisphere
+import pl.podlejmadrze.soilsense.domain.PhotoChange
+import pl.podlejmadrze.soilsense.domain.PlantDraft
+import pl.podlejmadrze.soilsense.domain.PlantRepository
+import pl.podlejmadrze.soilsense.domain.Settings
+
+class RoomPlantRepository(
+    private val database: SoilDatabase,
+    private val photos: PlantPhotoStore,
+    private val calculator: AdaptiveWateringCalculator,
+) : PlantRepository {
+    private val plants = database.plants()
+    private val prefs = database.preferences()
+
+    override fun observePlants() = plants.observeAll().map { rows -> rows.map(UserPlant::toDomain) }
+    override fun observeDetails(id: Long) = plants.observeDetails(id).map { it?.toDomain() }
+    override val settings: Flow<Settings> = prefs.observe().map { (it ?: SettingsRow()).toDomain() }
+
+    override suspend fun addPlant(draft: PlantDraft, photo: PhotoChange): AddPlantResult =
+        withContext(NonCancellable) {
+            require(draft.name.isNotBlank())
+            if (plants.count() >= currentSettings().plantLimit) return@withContext AddPlantResult.AtLimit
+            val imported = importPhoto(photo)
+            try {
+                val result = database.withTransaction {
+                    if (plants.count() >= currentSettings().plantLimit) return@withTransaction AddPlantResult.AtLimit
+                    val species = draft.species
+                    val id = plants.insert(
+                        UserPlant(
+                            speciesId = species?.id,
+                            name = draft.name.trim(),
+                            location = draft.location.trim(),
+                            notes = draft.notes.trim(),
+                            photoName = imported,
+                            preferredMoisture = species?.preferredMoisture ?: draft.preferredMoisture.coerceIn(1, 3),
+                            winterMultiplier = species?.winterMultiplier ?: 1.2,
+                            learnedDays = (species?.baseIntervalDays ?: draft.startingDays)
+                                .coerceIn(AdaptiveWateringCalculator.MIN_DAYS, AdaptiveWateringCalculator.MAX_DAYS)
+                                .toDouble(),
+                            createdDay = LocalDate.now().toEpochDay(),
+                        )
+                    )
+                    AddPlantResult.Added(id)
+                }
+                if (result == AddPlantResult.AtLimit) photos.delete(imported)
+                result
+            } catch (failure: Exception) {
+                photos.delete(imported)
+                throw failure
+            }
+        }
+
+    override suspend fun editPlant(id: Long, name: String, location: String, notes: String, photo: PhotoChange) {
+        withContext(NonCancellable) {
+            require(name.isNotBlank())
+            val imported = importPhoto(photo)
+            val previous = try {
+                database.withTransaction {
+                    val old = checkNotNull(plants.find(id))
+                    val file = if (photo == PhotoChange.Keep) old.photoName else imported
+                    plants.update(old.copy(name = name.trim(), location = location.trim(), notes = notes.trim(), photoName = file))
+                    old.photoName.takeIf { it != file }
+                }
+            } catch (failure: Exception) {
+                photos.delete(imported)
+                throw failure
+            }
+            photos.delete(previous)
+        }
+    }
+
+    override suspend fun deletePlant(id: Long) {
+        withContext(NonCancellable) {
+            val oldPhoto = database.withTransaction {
+                val plant = plants.find(id)
+                plants.delete(id)
+                plant?.photoName
+            }
+            photos.delete(oldPhoto)
+        }
+    }
+
+    override suspend fun checkPlant(id: Long, moisture: Int, watered: Boolean) = database.withTransaction {
+        val plant = checkNotNull(plants.find(id))
+        val today = LocalDate.now()
+        val result = calculator.recordCheck(plant.toDomain(), moisture, watered, today, currentSettings().hemisphere)
+        plants.update(plant.copy(
+            learnedDays = result.learnedDays,
+            lastWateredDay = result.lastWatered?.toEpochDay(),
+            followUpDay = result.followUp?.toEpochDay(),
+        ))
+        plants.insertCheck(MoistureLog(
+            plantId = id,
+            checkedAtMillis = Instant.now().toEpochMilli(),
+            checkedDay = today.toEpochDay(),
+            moisture = moisture,
+            watered = watered,
+            learnedDays = result.learnedDays,
+        ))
+    }
+
+    override suspend fun currentSettings() = (prefs.get() ?: SettingsRow()).toDomain()
+
+    override suspend fun setHemisphere(hemisphere: Hemisphere) = updateSettings { it.copy(hemisphere = hemisphere.name) }
+    override suspend fun setReminder(enabled: Boolean, time: LocalTime) = updateSettings {
+        it.copy(remindersEnabled = enabled, reminderMinuteOfDay = time.hour * 60 + time.minute)
+    }
+    override suspend fun grantPro() = updateSettings { it.copy(pro = true) }
+    override suspend fun grantRewardSlot() = updateSettings {
+        if (it.pro) it else it.copy(rewardedSlots = (it.rewardedSlots + 1).coerceAtMost(Int.MAX_VALUE - 6))
+    }
+
+    override suspend fun takeSummary(today: LocalDate, expectedTime: LocalTime): Int? =
+        database.withTransaction {
+            val row = prefs.get() ?: SettingsRow()
+            val settings = row.toDomain()
+            if (!settings.remindersEnabled || settings.lastSummaryDay == today ||
+                settings.reminderTime != expectedTime
+            ) return@withTransaction null
+            val due = plants.all().count {
+                !calculator.dueDate(it.toDomain(), today, settings.hemisphere).isAfter(today)
+            }
+            prefs.save(row.copy(lastSummaryDay = today.toEpochDay()))
+            due
+        }
+
+    private suspend fun importPhoto(photo: PhotoChange): String? =
+        if (photo is PhotoChange.Import) photos.import(photo.uri) else null
+
+    private suspend fun updateSettings(update: (SettingsRow) -> SettingsRow) = database.withTransaction {
+        prefs.save(update(prefs.get() ?: SettingsRow()))
+    }
+}
