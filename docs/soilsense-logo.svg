@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="144" height="144" role="img" aria-labelledby="title">
+  <title id="title">SoilSense · PodlejMądrze</title>
+  <defs>
+    <linearGradient id="soil-green" gradientUnits="userSpaceOnUse" x1="17" y1="21" x2="92" y2="89">
+      <stop stop-color="#3F6749" />
+      <stop offset="1" stop-color="#1B3928" />
+    </linearGradient>
+  </defs>
+  <rect x="18" y="18" width="72" height="72" rx="18" fill="url(#soil-green)" />
+  <path fill="#F1F4DA" fill-rule="evenodd" d="M54,24 C52,24 50.9,25.5 49,28 C42,37 30,49 30,60 C30,73.25 40.75,84 54,84 C67.25,84 78,73.25 78,60 C78,49 66,37 59,28 C57.1,25.5 56,24 54,24 Z M52,74 L52,63 C44,63 39,57 39,50 C45.6,50 50.8,52.6 53.5,57 C55.5,48.6 60.7,44 67,43 C67,53.7 63,61 56,63 L56,74 C56,75.1 55.1,76 54,76 C52.9,76 52,75.1 52,74 Z" />
+</svg>

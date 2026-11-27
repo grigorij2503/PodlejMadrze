@@ -57,7 +57,7 @@ fun PlantDetailScreen(
 ) {
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val plant = details.plant
-    val daysUntil = ChronoUnit.DAYS.between(garden.today, calculator.dueDate(plant, garden.today, garden.settings.hemisphere))
+    val daysUntil = ChronoUnit.DAYS.between(garden.today, calculator.dueDate(plant, garden.today, garden.settings))
 
     Scaffold(
         topBar = {

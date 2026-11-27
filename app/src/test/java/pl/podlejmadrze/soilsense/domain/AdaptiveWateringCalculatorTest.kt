@@ -1,6 +1,13 @@
 package pl.podlejmadrze.soilsense.domain
 
+import java.time.Clock
+import java.time.DayOfWeek.FRIDAY
+import java.time.DayOfWeek.MONDAY
+import java.time.DayOfWeek.SATURDAY
+import java.time.DayOfWeek.SUNDAY
+import java.time.DayOfWeek.THURSDAY
 import java.time.LocalDate
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -122,6 +129,84 @@ class AdaptiveWateringCalculatorTest {
         assertEquals(winter.plusDays(2), calculator.dueDate(watered.copy(followUp = winter.plusDays(2)), winter, Hemisphere.NORTH))
         val newPlant = plant.copy(lastWatered = null, createdOn = winter)
         assertEquals(winter, calculator.dueDate(newPlant, winter, Hemisphere.NORTH))
+    }
+
+    @Test
+    fun emptyPreferredDaysKeepsTheIdealDateEvenIfItIsPast() {
+        val ideal = today.minusDays(2)
+        assertEquals(ideal, calculator.snapToPreferredDay(ideal, PlantCategory.FERN, emptySet(), today))
+    }
+
+    @Test
+    fun succulentsAndCactiUseTheNearestPreferredDayOnOrAfterTheIdealDate() {
+        val ideal = today.plusDays(2) // Friday
+        listOf(PlantCategory.SUCCULENT, PlantCategory.CACTUS).forEach { category ->
+            assertEquals(ideal.plusDays(2), calculator.snapToPreferredDay(ideal, category, setOf(MONDAY, SUNDAY, THURSDAY), today))
+        }
+    }
+
+    @Test
+    fun moistureSensitivePlantsUseTheClosestEarlierPreferredDay() {
+        val ideal = today.plusDays(3) // Saturday
+        listOf(PlantCategory.FERN, PlantCategory.HERB, PlantCategory.TROPICAL, PlantCategory.FLOWERING).forEach { category ->
+            assertEquals(ideal.minusDays(1), calculator.snapToPreferredDay(ideal, category, setOf(THURSDAY, FRIDAY, SUNDAY), today))
+        }
+    }
+
+    @Test
+    fun backwardSnapCanLandOnToday() {
+        val friday = today.plusDays(2)
+        val clock = Clock.fixed(friday.atStartOfDay().toInstant(ZoneOffset.UTC), ZoneOffset.UTC)
+        val calculator = AdaptiveWateringCalculator(clock)
+        assertEquals(friday, calculator.snapToPreferredDay(friday.plusDays(1), PlantCategory.FERN, setOf(FRIDAY)))
+    }
+
+    @Test
+    fun backwardSnapFallsForwardWhenThePreviousPreferredDayIsPast() {
+        val saturday = today.plusDays(3)
+        assertEquals(saturday.plusDays(6), calculator.snapToPreferredDay(saturday, PlantCategory.FERN, setOf(FRIDAY), saturday))
+    }
+
+    @Test
+    fun fallbackSkipsPastPreferredDaysWhenTheIdealDateIsAlsoPast() {
+        val saturday = today.plusDays(3)
+        assertEquals(saturday.plusDays(2), calculator.snapToPreferredDay(today.minusDays(2), PlantCategory.FERN, setOf(MONDAY), saturday))
+    }
+
+    @Test
+    fun everyCategoryKeepsAnIdealDateThatAlreadyMatches() {
+        val saturday = today.plusDays(3)
+        PlantCategory.entries.forEach { category ->
+            assertEquals(saturday, calculator.snapToPreferredDay(saturday, category, setOf(FRIDAY, SATURDAY, SUNDAY), saturday))
+        }
+    }
+
+    @Test
+    fun aSnappedCheckStaysDueIfMissedAndLearningUsesTheActualWateringDay() {
+        val friday = today.plusDays(2)
+        val fern = plant.copy(category = PlantCategory.FERN, lastWatered = today.minusDays(2), learnedDays = 5.0)
+        val settings = Settings(preferredWateringDays = setOf(FRIDAY), preferredWateringDaysSince = today)
+        assertEquals(friday, calculator.dueDate(fern, today, settings))
+        assertEquals(friday, calculator.dueDate(fern, friday.plusDays(2), settings))
+        assertEquals(friday.plusDays(1), calculator.dueDate(fern, today, Settings()))
+
+        val watered = calculator.recordCheck(fern, fern.preferredMoisture, true, friday.plusDays(2), settings.hemisphere)
+        assertEquals(5.25, watered.learnedDays, 1e-9)
+    }
+
+    @Test
+    fun aFollowUpCanSnapButNeverToTheDayTheCheckWasRecorded() {
+        val friday = today.plusDays(2)
+        val fern = plant.copy(category = PlantCategory.FERN, lastCheckedOn = friday, followUp = friday.plusDays(1))
+        val settings = Settings(preferredWateringDays = setOf(FRIDAY), preferredWateringDaysSince = today)
+        assertEquals(friday.plusWeeks(1), calculator.dueDate(fern, friday, settings))
+    }
+
+    @Test
+    fun aNewPlantIsImmediatelyDueEvenWithPreferredDays() {
+        val fresh = plant.copy(category = PlantCategory.FERN, lastWatered = null, createdOn = today)
+        val settings = Settings(preferredWateringDays = setOf(FRIDAY), preferredWateringDaysSince = today)
+        assertEquals(today, calculator.dueDate(fresh, today, settings))
     }
 
     @Test(expected = IllegalArgumentException::class)

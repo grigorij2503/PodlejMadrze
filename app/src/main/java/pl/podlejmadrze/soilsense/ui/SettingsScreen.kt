@@ -42,10 +42,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import java.time.DayOfWeek
 import java.time.LocalTime
+import java.time.format.TextStyle
 import java.util.Calendar
 import pl.podlejmadrze.soilsense.R
 import pl.podlejmadrze.soilsense.domain.Hemisphere
@@ -61,6 +65,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onReminder: (Boolean, LocalTime) -> Unit,
     onHemisphere: (Hemisphere) -> Unit,
+    onPreferredWateringDay: (DayOfWeek, Boolean) -> Unit,
     onPro: () -> Unit,
     onRestore: () -> Unit,
 ) {
@@ -123,6 +128,29 @@ fun SettingsScreen(
                 }
             }
 
+            SectionHeading(stringResource(R.string.preferred_watering_days))
+            Text(
+                stringResource(R.string.preferred_watering_days_description),
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
+            )
+            val locale = currentLocale()
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DayOfWeek.entries.forEach { day ->
+                    val selected = day in settings.preferredWateringDays
+                    FilterChip(
+                        selected = selected,
+                        onClick = { onPreferredWateringDay(day, !selected) },
+                        enabled = !busy,
+                        label = {
+                            Text(
+                                stringResource(weekdayLabel(day)),
+                                Modifier.semantics { contentDescription = day.getDisplayName(TextStyle.FULL_STANDALONE, locale) },
+                            )
+                        },
+                    )
+                }
+            }
+
             SectionHeading(stringResource(R.string.seasons))
             Text(stringResource(R.string.hemisphere))
             FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -165,6 +193,16 @@ fun SettingsScreen(
             )
         }
     }
+}
+
+private fun weekdayLabel(day: DayOfWeek): Int = when (day) {
+    DayOfWeek.MONDAY -> R.string.weekday_mon
+    DayOfWeek.TUESDAY -> R.string.weekday_tue
+    DayOfWeek.WEDNESDAY -> R.string.weekday_wed
+    DayOfWeek.THURSDAY -> R.string.weekday_thu
+    DayOfWeek.FRIDAY -> R.string.weekday_fri
+    DayOfWeek.SATURDAY -> R.string.weekday_sat
+    DayOfWeek.SUNDAY -> R.string.weekday_sun
 }
 
 @Composable

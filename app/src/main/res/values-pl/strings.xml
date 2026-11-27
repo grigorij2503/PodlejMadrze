@@ -29,8 +29,11 @@
     <string name="location_hint">Na przykład południowy parapet</string>
     <string name="notes">Notatki</string>
     <string name="photo">Zdjęcie rośliny</string>
-    <string name="choose_photo">Wybierz zdjęcie</string>
-    <string name="change_photo">Zmień zdjęcie</string>
+    <string name="take_photo">Zrób zdjęcie</string>
+    <string name="choose_from_gallery">Wybierz z galerii</string>
+    <string name="camera_launch_failed">Nie udało się uruchomić aparatu. Spróbuj ponownie lub wybierz zdjęcie z galerii.</string>
+    <string name="camera_permission_needed">Zezwól na dostęp do aparatu, aby robić zdjęcia roślin.</string>
+    <string name="open_app_settings">Otwórz ustawienia aplikacji</string>
     <string name="remove_photo">Usuń zdjęcie</string>
     <string name="photo_could_not_save">Nie udało się zapisać zdjęcia. Wybierz inne zdjęcie lub je usuń.</string>
     <string name="save_plant">Zapisz roślinę</string>
@@ -137,5 +140,36 @@
         <item quantity="few">%d rośliny wymagają kontroli podłoża.</item>
         <item quantity="many">%d roślin wymaga kontroli podłoża.</item>
         <item quantity="other">%d rośliny wymaga kontroli podłoża.</item>
+    </plurals>
+    <string name="preferred_watering_days">Preferowane dni podlewania</string>
+    <string name="preferred_watering_days_description">Wybierz dni sprawdzania roślin. Bez wyboru możesz sprawdzać rośliny w dowolnym dniu.</string>
+    <string name="weekday_mon">Pon</string>
+    <string name="weekday_tue">Wt</string>
+    <string name="weekday_wed">Śr</string>
+    <string name="weekday_thu">Czw</string>
+    <string name="weekday_fri">Pt</string>
+    <string name="weekday_sat">Sob</string>
+    <string name="weekday_sun">Nd</string>
+    <string name="quick_water">Podlej</string>
+    <string name="water_due">Podlej na dziś (%1$d)</string>
+    <string name="water_due_title">Podlej rośliny z terminem</string>
+    <string name="water_due_description">Odznacz rośliny, których podłoże jest jeszcze mokre.</string>
+    <string name="save_selected">Zapisz (%1$d)</string>
+    <string name="no_selected_plants_due">Żadna z wybranych roślin nie wymaga już sprawdzenia.</string>
+    <string name="watering_saved">Zapisano podlewanie.</string>
+    <string name="undo">Cofnij</string>
+    <string name="watering_undone">Cofnięto podlewanie.</string>
+    <string name="watering_undo_unavailable">Tego podlewania nie można już cofnąć.</string>
+    <string name="group_by_location">Grupuj według miejsca</string>
+    <string name="no_location">Bez miejsca</string>
+    <string name="due_soon">Wkrótce do sprawdzenia</string>
+    <string name="check_while_here">Sprawdź też przy okazji</string>
+    <string name="upcoming_checks">Późniejsze kontrole</string>
+    <string name="plant_details">Szczegóły rośliny %1$s</string>
+    <plurals name="batch_watered">
+        <item quantity="one">Zapisano podlewanie %1$d rośliny.</item>
+        <item quantity="few">Zapisano podlewanie %1$d roślin.</item>
+        <item quantity="many">Zapisano podlewanie %1$d roślin.</item>
+        <item quantity="other">Zapisano podlewanie %1$d roślin.</item>
     </plurals>
 </resources>

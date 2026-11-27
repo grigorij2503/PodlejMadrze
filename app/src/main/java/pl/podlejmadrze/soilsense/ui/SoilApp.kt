@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -57,6 +60,7 @@ fun SoilApp(
 ) {
     val nav = rememberNavController()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val activity = context.hostActivity()
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -89,7 +93,7 @@ fun SoilApp(
             billing.acknowledgeNotice()
         }
     }
-    LaunchedEffect(viewModel, nav, context) {
+    LaunchedEffect(viewModel, nav, context, resources) {
         viewModel.events.collect { event ->
             when (event) {
                 is GardenEvent.Added -> {
@@ -112,6 +116,24 @@ fun SoilApp(
                     checkId = null
                     scope.launch { snackbar.showSnackbar(context.getString(R.string.saved_check)) }
                 }
+                is GardenEvent.QuickWatered -> {
+                    snackbar.currentSnackbarData?.dismiss()
+                    scope.launch {
+                        val result = snackbar.showSnackbar(
+                            message = context.getString(R.string.watering_saved),
+                            actionLabel = context.getString(R.string.undo),
+                            withDismissAction = true,
+                            duration = SnackbarDuration.Long,
+                        )
+                        if (result == SnackbarResult.ActionPerformed) viewModel.undoWatering(event.undo)
+                    }
+                }
+                is GardenEvent.BatchWatered -> scope.launch {
+                    snackbar.showSnackbar(resources.getQuantityString(R.plurals.batch_watered, event.count, event.count))
+                }
+                GardenEvent.WateringUndone -> scope.launch {
+                    snackbar.showSnackbar(context.getString(R.string.watering_undone))
+                }
                 is GardenEvent.Failure -> scope.launch { snackbar.showSnackbar(context.getString(event.string)) }
             }
         }
@@ -125,7 +147,7 @@ fun SoilApp(
         NavHost(nav, startDestination = GARDEN) {
             composable(GARDEN) {
                 PlantListScreen(
-                    garden, ads,
+                    garden, ads, busy,
                     onAdd = {
                         if (garden?.full == true) limitDialog = true
                         else nav.navigate(CATALOGUE) { launchSingleTop = true }
@@ -133,6 +155,8 @@ fun SoilApp(
                     onSettings = { nav.navigate(SETTINGS) { launchSingleTop = true } },
                     onDetails = { nav.navigate("plant/$it") { launchSingleTop = true } },
                     onCheck = { checkId = it },
+                    onQuickWater = viewModel::quickWaterPlant,
+                    onBatchWater = viewModel::waterDuePlants,
                 )
             }
             composable(CATALOGUE) {
@@ -187,6 +211,7 @@ fun SoilApp(
                 if (state != null) {
                     SettingsScreen(
                         state, busy, billingBusy, onBack, viewModel::setReminder, viewModel::setHemisphere,
+                        onPreferredWateringDay = viewModel::setPreferredWateringDay,
                         onPro = buy, onRestore = { billing.restore() },
                     )
                 } else WaitingScreen(R.string.settings, onBack)
@@ -208,6 +233,7 @@ fun SoilApp(
         }
     }
     val state = garden
+    StartupNotificationPermission(state?.settings, busy, viewModel::setReminder)
     if (limitDialog && state != null) {
         PlantLimitDialog(
             state, billingBusy, rewardBusy, onDismiss = { limitDialog = false }, onPro = buy,

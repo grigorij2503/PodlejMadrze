@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.Flow
 import pl.podlejmadrze.soilsense.domain.Hemisphere
 import pl.podlejmadrze.soilsense.domain.MoistureCheck
 import pl.podlejmadrze.soilsense.domain.Plant
+import pl.podlejmadrze.soilsense.domain.PlantCategory
 import pl.podlejmadrze.soilsense.domain.PlantDetails
 import pl.podlejmadrze.soilsense.domain.Settings
 
@@ -39,10 +40,11 @@ data class UserPlant(
     val followUpDay: Long? = null,
     val createdDay: Long,
 ) {
-    fun toDomain() = Plant(
+    fun toDomain(category: PlantCategory? = null, lastCheckedDay: Long? = null) = Plant(
         id, speciesId, name, location, notes, photoName, preferredMoisture, winterMultiplier, learnedDays,
         lastWateredDay?.let(LocalDate::ofEpochDay), followUpDay?.let(LocalDate::ofEpochDay),
         LocalDate.ofEpochDay(createdDay),
+        category, lastCheckedDay?.let(LocalDate::ofEpochDay),
     )
 }
 
@@ -75,12 +77,22 @@ data class PlantWithLogs(
     @Embedded val plant: UserPlant,
     @Relation(parentColumn = "id", entityColumn = "plantId") val logs: List<MoistureLog>,
 ) {
-    fun toDomain() = PlantDetails(
-        plant.toDomain(),
+    fun toDomain(category: PlantCategory?) = PlantDetails(
+        plant.toDomain(category, logs.maxByOrNull { it.id }?.checkedDay),
         logs.sortedWith(compareByDescending<MoistureLog> { it.checkedAtMillis }.thenByDescending { it.id })
             .map(MoistureLog::toDomain),
     )
 }
+
+data class PlantWithLatestCheck(@Embedded val plant: UserPlant, val lastCheckedDay: Long?) {
+    fun toDomain(categories: Map<String, PlantCategory>) =
+        plant.toDomain(categories[plant.speciesId], lastCheckedDay)
+}
+
+private const val SCHEDULED_PLANTS = """
+    SELECT p.*, (SELECT checkedDay FROM moisture_logs WHERE plantId = p.id
+                 ORDER BY id DESC LIMIT 1) AS lastCheckedDay FROM user_plants AS p
+"""
 
 @Entity(tableName = "app_settings")
 data class SettingsRow(
@@ -101,15 +113,15 @@ data class SettingsRow(
 
 @Dao
 interface PlantDao {
-    @Query("SELECT * FROM user_plants")
-    fun observeAll(): Flow<List<UserPlant>>
+    @Query(SCHEDULED_PLANTS)
+    fun observeAll(): Flow<List<PlantWithLatestCheck>>
 
     @Transaction
     @Query("SELECT * FROM user_plants WHERE id = :id")
     fun observeDetails(id: Long): Flow<PlantWithLogs?>
 
-    @Query("SELECT * FROM user_plants")
-    suspend fun all(): List<UserPlant>
+    @Query(SCHEDULED_PLANTS)
+    suspend fun all(): List<PlantWithLatestCheck>
 
     @Query("SELECT * FROM user_plants WHERE id = :id")
     suspend fun find(id: Long): UserPlant?
@@ -127,7 +139,13 @@ interface PlantDao {
     suspend fun delete(id: Long)
 
     @Insert
-    suspend fun insertCheck(log: MoistureLog)
+    suspend fun insertCheck(log: MoistureLog): Long
+
+    @Query("SELECT MAX(id) FROM moisture_logs WHERE plantId = :plantId")
+    suspend fun latestCheckId(plantId: Long): Long?
+
+    @Query("DELETE FROM moisture_logs WHERE id = :id")
+    suspend fun deleteCheck(id: Long)
 }
 
 @Dao

@@ -1,5 +1,11 @@
 package pl.podlejmadrze.soilsense.ui
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -42,15 +48,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import java.text.Collator
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import pl.podlejmadrze.soilsense.R
+import pl.podlejmadrze.soilsense.data.createCameraFile
+import pl.podlejmadrze.soilsense.data.discardCameraFile
 import pl.podlejmadrze.soilsense.data.searchWords
 import pl.podlejmadrze.soilsense.domain.PhotoChange
 import pl.podlejmadrze.soilsense.domain.Plant
@@ -140,6 +156,8 @@ fun PlantFormScreen(
     onBack: () -> Unit,
     onSave: (PlantDraft, PhotoChange) -> Unit,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val locale = currentLocale()
     val defaultName = species?.commonName(locale)?.substringBefore(',').orEmpty()
     var name by rememberSaveable { mutableStateOf(existing?.name ?: defaultName) }
@@ -149,13 +167,66 @@ fun PlantFormScreen(
     var preferred by rememberSaveable { mutableIntStateOf(species?.preferredMoisture ?: 2) }
     var photoUri by rememberSaveable { mutableStateOf<String?>(null) }
     var removePhoto by rememberSaveable { mutableStateOf(false) }
+    var pendingCapture by rememberSaveable { mutableStateOf<String?>(null) }
+    var preparingCapture by remember { mutableStateOf(false) }
+    var cameraError by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    fun selectPhoto(uri: String?) {
+        val previous = photoUri
+        photoUri = uri
+        removePhoto = uri == null
+        if (previous != null && previous != uri) scope.launch { discardCameraFile(context, previous.toUri()) }
+    }
+
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) selectPhoto(uri.toString())
+    }
+    val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { captured ->
+        val uri = pendingCapture
+        pendingCapture = null
         if (uri != null) {
-            photoUri = uri.toString()
-            removePhoto = false
+            if (captured) selectPhoto(uri)
+            else scope.launch { discardCameraFile(context, uri.toUri()) }
         }
     }
 
+    fun openCamera() {
+        if (preparingCapture || pendingCapture != null || busy) return
+        cameraError = null
+        preparingCapture = true
+        scope.launch {
+            try {
+                val uri = createCameraFile(context)
+                pendingCapture = uri.toString()
+                takePicture.launch(uri)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                val uri = pendingCapture
+                pendingCapture = null
+                cameraError = R.string.camera_launch_failed
+                if (uri != null) discardCameraFile(context, uri.toUri())
+            } finally {
+                preparingCapture = false
+            }
+        }
+    }
+
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) openCamera() else cameraError = R.string.camera_permission_needed
+    }
+    val leaveForm: () -> Unit = {
+        val uri = photoUri
+        if (uri != null && !busy) {
+            scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                withContext(NonCancellable) { discardCameraFile(context, uri.toUri()) }
+            }
+        }
+        onBack()
+    }
+    BackHandler(enabled = !busy && photoUri != null, onBack = leaveForm)
+
+    val photoBusy = busy || preparingCapture || pendingCapture != null
     val shownPhoto = existing?.photoName?.takeUnless { removePhoto }
     val hasPhoto = photoUri != null || shownPhoto != null
     val custom = species == null && existing == null
@@ -167,7 +238,7 @@ fun PlantFormScreen(
         else -> R.string.add_plant
     }
 
-    Scaffold(topBar = { SoilTopBar(stringResource(title), onBack) }) { padding ->
+    Scaffold(topBar = { SoilTopBar(stringResource(title), leaveForm) }) { padding ->
         ContentColumn(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             if (species != null) {
                 Text(species.commonName(locale), style = MaterialTheme.typography.headlineSmall)
@@ -219,19 +290,39 @@ fun PlantFormScreen(
                 )
             }
             FlowRow(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    enabled = !busy, onClick = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                ) {
-                    Text(stringResource(if (hasPhoto) R.string.change_photo else R.string.choose_photo))
+                if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+                    OutlinedButton(enabled = !photoBusy, onClick = {
+                        if (context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                            openCamera()
+                        } else {
+                            cameraPermission.launch(Manifest.permission.CAMERA)
+                        }
+                    }) {
+                        Text(stringResource(R.string.take_photo))
+                    }
+                }
+                OutlinedButton(enabled = !photoBusy, onClick = {
+                    cameraError = null
+                    photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) {
+                    Text(stringResource(R.string.choose_from_gallery))
                 }
                 if (hasPhoto) {
-                    TextButton(enabled = !busy, onClick = { photoUri = null; removePhoto = true }) {
+                    TextButton(enabled = !photoBusy, onClick = { selectPhoto(null) }) {
                         Text(stringResource(R.string.remove_photo))
                     }
                 }
             }
+            cameraError?.let { message ->
+                Text(stringResource(message), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                if (message == R.string.camera_permission_needed) {
+                    TextButton(onClick = {
+                        context.startActivity(Intent(ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+                    }) { Text(stringResource(R.string.open_app_settings)) }
+                }
+            }
             Button(
-                enabled = !busy && name.isNotBlank() && (!custom || intervalValid),
+                enabled = !photoBusy && name.isNotBlank() && (!custom || intervalValid),
                 modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
                 onClick = {
                     val photo = photoUri?.let(PhotoChange::Import)

@@ -29,8 +29,11 @@
     <string name="location_hint">Zum Beispiel Südfenster</string>
     <string name="notes">Notizen</string>
     <string name="photo">Pflanzenfoto</string>
-    <string name="choose_photo">Foto auswählen</string>
-    <string name="change_photo">Foto ändern</string>
+    <string name="take_photo">Foto aufnehmen</string>
+    <string name="choose_from_gallery">Aus Galerie auswählen</string>
+    <string name="camera_launch_failed">Die Kamera konnte nicht geöffnet werden. Versuche es erneut oder wähle ein Foto aus der Galerie.</string>
+    <string name="camera_permission_needed">Erlaube den Kamerazugriff, um Pflanzenfotos aufzunehmen.</string>
+    <string name="open_app_settings">App-Einstellungen öffnen</string>
     <string name="remove_photo">Foto entfernen</string>
     <string name="photo_could_not_save">Das Foto konnte nicht gespeichert werden. Wähle ein anderes Foto oder entferne es.</string>
     <string name="save_plant">Pflanze speichern</string>
@@ -125,5 +128,34 @@
     <plurals name="notification_body">
         <item quantity="one">Bei %d Pflanze ist eine Erdprobe fällig.</item>
         <item quantity="other">Bei %d Pflanzen ist eine Erdprobe fällig.</item>
+    </plurals>
+    <string name="preferred_watering_days">Bevorzugte Gießtage</string>
+    <string name="preferred_watering_days_description">Wähle Tage für deine Pflanzenkontrolle. Ohne Auswahl kannst du deine Pflanzen an jedem Tag prüfen.</string>
+    <string name="weekday_mon">Mo</string>
+    <string name="weekday_tue">Di</string>
+    <string name="weekday_wed">Mi</string>
+    <string name="weekday_thu">Do</string>
+    <string name="weekday_fri">Fr</string>
+    <string name="weekday_sat">Sa</string>
+    <string name="weekday_sun">So</string>
+    <string name="quick_water">Gießen</string>
+    <string name="water_due">Fällige gießen (%1$d)</string>
+    <string name="water_due_title">Fällige Pflanzen gießen</string>
+    <string name="water_due_description">Entferne das Häkchen bei Pflanzen mit noch nasser Erde.</string>
+    <string name="save_selected">Speichern (%1$d)</string>
+    <string name="no_selected_plants_due">Keine der ausgewählten Pflanzen ist noch fällig.</string>
+    <string name="watering_saved">Gießen gespeichert.</string>
+    <string name="undo">Rückgängig</string>
+    <string name="watering_undone">Gießen rückgängig gemacht.</string>
+    <string name="watering_undo_unavailable">Dieser Gießvorgang kann nicht mehr rückgängig gemacht werden.</string>
+    <string name="group_by_location">Nach Standort gruppieren</string>
+    <string name="no_location">Ohne Standort</string>
+    <string name="due_soon">Bald fällig</string>
+    <string name="check_while_here">Bei der Gelegenheit prüfen</string>
+    <string name="upcoming_checks">Spätere Kontrollen</string>
+    <string name="plant_details">Details zu %1$s</string>
+    <plurals name="batch_watered">
+        <item quantity="one">Gießen für %1$d Pflanze gespeichert.</item>
+        <item quantity="other">Gießen für %1$d Pflanzen gespeichert.</item>
     </plurals>
 </resources>

@@ -13,6 +13,7 @@ import pl.podlejmadrze.soilsense.data.PlantCatalogue
 import pl.podlejmadrze.soilsense.data.PlantPhotoStore
 import pl.podlejmadrze.soilsense.data.RoomPlantRepository
 import pl.podlejmadrze.soilsense.data.SoilDatabase
+import pl.podlejmadrze.soilsense.data.WateringPreferences
 import pl.podlejmadrze.soilsense.domain.AdaptiveWateringCalculator
 import pl.podlejmadrze.soilsense.domain.PlantRepository
 import pl.podlejmadrze.soilsense.monetization.AdsManager
@@ -38,9 +39,10 @@ private val appModule = module {
     single { AdaptiveWateringCalculator() }
     single { PlantCatalogue(androidContext()) }
     single { PlantPhotoStore(androidContext()) }
-    single<PlantRepository> { RoomPlantRepository(get(), get(), get()) }
+    single { WateringPreferences(androidContext()) }
+    single<PlantRepository> { RoomPlantRepository(get(), get(), get(), get(), get()) }
     single { ReminderScheduler(androidContext(), get()) }
     single { AdsManager(androidContext(), get(), get()) }
     single { BillingManager(androidContext(), get(), get()) }
-    viewModel { PlantsViewModel(get(), get(), get(), get()) }
+    viewModel { PlantsViewModel(get(), get(), get<PlantCatalogue>()::load, get<ReminderScheduler>()::sync) }
 }

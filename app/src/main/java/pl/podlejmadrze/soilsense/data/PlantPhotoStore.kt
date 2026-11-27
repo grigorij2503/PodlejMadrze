@@ -42,6 +42,8 @@ class PlantPhotoStore(private val context: Context) {
     suspend fun delete(name: String?) = withContext(Dispatchers.IO) {
         if (name != null) File(directory, name).delete()
     }
+
+    suspend fun discardCapture(uri: String) = discardCameraFile(context, uri.toUri())
 }
 
 internal fun decodePickedPhoto(context: Context, uri: Uri, maxSize: Int): Bitmap {

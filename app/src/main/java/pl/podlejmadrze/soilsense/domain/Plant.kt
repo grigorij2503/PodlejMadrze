@@ -1,5 +1,6 @@
 package pl.podlejmadrze.soilsense.domain
 
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -41,6 +42,8 @@ data class Plant(
     val lastWatered: LocalDate?,
     val followUp: LocalDate?,
     val createdOn: LocalDate,
+    val category: PlantCategory? = null,
+    val lastCheckedOn: LocalDate? = null,
 )
 
 data class PlantDraft(
@@ -70,6 +73,8 @@ data class Settings(
     val lastSummaryDay: LocalDate? = null,
     val pro: Boolean = false,
     val rewardedSlots: Int = 0,
+    val preferredWateringDays: Set<DayOfWeek> = emptySet(),
+    val preferredWateringDaysSince: LocalDate? = null,
 ) {
     val plantLimit: Int get() = if (pro) Int.MAX_VALUE else 6 + rewardedSlots
 }

@@ -17,8 +17,9 @@ On macOS or Linux, use `./gradlew` and `python3`. The app supports Android 8.0 (
 
 - Compose and Material 3 render light and dark botanical themes. `PlantsViewModel` observes Room flows, sorts the dashboard by the earliest due date, and dispatches user actions through `PlantRepository`. Koin wires the ViewModel, Room, catalogue, reminders, and monetization managers.
 - The domain layer holds plant and settings models and the Android-independent `AdaptiveWateringCalculator`. The repository applies calculator results and inserts the corresponding history entry in one Room transaction. The plant cap is checked inside the same transaction as a plant insert.
+- Preferred watering weekdays are stored separately in AndroidX Preferences DataStore and combined with the existing Room settings.
 - The bundled catalogue is read once per process from `app/src/main/assets/plants_db.json`. Search indexes all three common names and the Latin name and ignores accents and case. Edit `tools/plants_catalogue.txt` and run `python tools/generate_plants.py` to regenerate the asset. The generator parses the written JSON and checks its count, unique IDs and Latin names, names in all three languages, and valid care fields. Intervals and light preferences are starting values for potted conditions. [RHS cacti and succulent care](https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide) · [RHS winter houseplant care](https://www.rhs.org.uk/advice/in-month/november/greenhouse%2C-conservatory-and-houseplants)
-- The Android Photo Picker imports a resized, correctly oriented copy into the app’s private `plant_photos` directory. Replacing or deleting a photo removes the previous local copy. Android backup is disabled for the app’s local data.
+- Plant forms can take a full-resolution photo with the device camera or select one with the Android Photo Picker. Camera captures use a private temporary file. Both paths import a resized, correctly oriented copy into the app’s private `plant_photos` directory. Replacing or deleting a photo removes the previous local copy. Android backup is disabled for the app’s local data. [Activity Result photo contracts](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts)
 
 ## Room schema v1
 
@@ -29,6 +30,8 @@ On macOS or Linux, use `./gradlew` and `python3`. The app supports Android 8.0 (
 | `app_settings` | A single settings row for hemisphere, reminder time and status, the last summary date, Pro entitlement, and the earned slot count. |
 
 Dates used for care schedules are stored as local epoch days. Log ordering uses UTC milliseconds, with the log ID as a tie breaker. Room’s exported JSON schema lives under `app/schemas/`.
+
+Until the app is released and marked public, developers may keep the Room schema version unchanged when iterating on the schema and clear and recreate their local development database. After the app is public, schema changes require a version bump and a migration that preserves existing user data.
 
 ## Adaptive watering
 
@@ -42,9 +45,21 @@ The preferred watering moisture is between 1 and 3. The app learns a baseline in
 
 Baseline and displayed intervals are clamped to 2–60 days. The active interval is the rounded baseline times the plant’s winter multiplier during November–February in the north and May–August in the south. A recorded watering starts a new cycle and clears the follow-up date. A new plant is due immediately so its care history starts with a real observation. Custom plants start at seven days and a preferred moisture of 2, with both values editable during setup and a winter multiplier of 1.2.
 
+### Preferred watering days
+
+Settings offers Monday–Sunday chips. With no days selected, checks can fall on any day. Checks for succulents, cacti, and plants without a known category move to the next preferred day on or after the ideal date. Checks for ferns, herbs, tropical, and flowering plants move to the closest preferred day on or before their ideal date when they can. That earlier date must be on or after the day the preference was set and at least one day after the preceding check that started the cycle. If it is too early, the app chooses the next eligible preferred day on or after the ideal date. This keeps a missed check overdue. New plants still prompt for an immediate first check. The adaptive calculation uses the actual days elapsed between the last watering and the recorded observation.
+
+### Watering from the dashboard
+
+The Water button records a watering at the plant’s preferred moisture. The snackbar’s Undo action removes that history entry and restores the prior care schedule if the watering is still the latest check. Tapping the plant card or Check soil opens the full 1–5 moisture check. The arrow opens details.
+
+When at least two plants are due or overdue, Water due opens a confirmation list with those plants preselected. Saving logs the selected plants that are still due together in one Room transaction. When any plant is due, a collapsible Due soon section lists checks due in the next two days with the same Water action. Group by location groups plants within each section. The default order is by urgency.
+
 ## Daily reminders
 
-Reminders are opt-in with a default local time of 09:00. Settings requests notification permission on Android 13 and later. One unique periodic WorkManager job checks the due count. It records the summary date atomically and posts one notification only when plants are due. The job schedules the next local occurrence after each run and responds to time or timezone changes. Android can defer WorkManager execution during Doze and other battery restrictions. [WorkManager scheduling](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.Builder)
+On Android 13 and later, the app asks for notification permission directly through the system on first launch. Granting it through this prompt enables soil-check reminders. Users can also manage them in Settings. Reminders are opt-in with a default local time of 09:00. Camera access is requested when the user taps Take photo. The Photo Picker works independently of camera access. [Notification permissions](https://developer.android.com/develop/ui/compose/notifications/notification-permission)
+
+One unique periodic WorkManager job uses the same check dates as the dashboard, including preferred-day snapping. It records the summary date atomically and posts one notification only when plants are due. The job schedules the next local occurrence after each run and responds to time or timezone changes. Android can defer WorkManager execution during Doze and other battery restrictions. [WorkManager scheduling](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest.Builder)
 
 ## Localization
 
@@ -57,7 +72,9 @@ English is the default in `values/strings.xml`. Polish is in `values-pl/` and Ge
 - The Google Play Billing client handles the one-time `unlock_pro` product, including pending purchases, local entitlement, acknowledgement, and restoring from the Play account. Pro removes the dashboard banner and the plant limit. Configure the product in Play Console and verify purchase and restore with a Play-distributed test build. The MVP uses client-side Play information and has no purchase verification server. [Play Billing integration](https://developer.android.com/google/play/billing/integrate)
 - Add `admob.appId`, `admob.bannerId`, and `admob.rewardedId` to the ignored root `local.properties` to override Google’s test IDs. The app ID is a manifest placeholder and the two unit IDs are BuildConfig fields. Set up any required regional consent flow before using live AdMob IDs. [Google AdMob test IDs](https://developers.google.com/admob/android/test-ads)
 
-## Bundled illustration
+## Visual assets
+
+The launcher uses a vector droplet with a sprout cutout on a green background. The adaptive icon uses the same silhouette for themed system icons. The README displays the [repository logo](docs/soilsense-logo.svg). [Adaptive icons](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive)
 
 `app/src/main/res/drawable-nodpi/garden_illustration.png` was created with the built-in image generation tool.
 
@@ -71,6 +88,6 @@ English is the default in `values/strings.xml`. Polish is in `values-pl/` and Ge
 - [x] Implement Room persistence, adaptive learning, and WorkManager summaries.
 - [x] Localize screens, alerts, and notifications in English, Polish, and German.
 - [x] Implement the free cap, test-mode banner, rewarded slots, and Google Play Billing integration.
-- [x] Verify the debug APK, 18 unit tests, and error-free Android Lint.
+- [x] Verify the debug APK, unit tests, and error-free Android Lint.
 - [x] On a Pixel 4a running Android 13, verify the Polish dashboard, multilingual catalogue search, catalogue and custom plant creation, adaptive checks, persistence after restart, notification permission, and delivery of one daily summary.
 - [ ] Before store release, configure `unlock_pro` in Play Console and verify purchase and restore through a Play test track. Verify live ad delivery after AdMob and consent configuration.
