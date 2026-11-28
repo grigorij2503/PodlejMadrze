@@ -1,0 +1,11 @@
+SoilSense helps you decide when to check the soil in your houseplants. Rate soil moisture on a scale of 1 to 5 and record when you water. The app uses your observations and the season to adjust when each plant is due for its next check.
+
+• See which plants are due for a soil check today or in the next few days.
+• Pick your preferred watering days and turn on soil check reminders.
+• Choose from a catalog of 150 plants or add a plant of your own.
+• Add photos and notes, group plants by location, and browse your care history.
+• Log watering with one tap or record watering for several plants at once.
+
+Your plant list, photos, and care history are stored on your device. The journal also works offline.
+
+The basic version includes six plant slots. SoilSense Pro removes ads and the plant limit.

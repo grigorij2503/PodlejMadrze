@@ -1,0 +1,11 @@
+SoilSense pomaga ustalić, kiedy sprawdzić podłoże roślin doniczkowych. Zapisuj wilgotność w skali od 1 do 5 i zaznaczaj, kiedy podlewasz. Na podstawie Twoich obserwacji i pory roku aplikacja dopasuje termin następnej kontroli dla każdej rośliny.
+
+• Zobacz, które rośliny warto sprawdzić dziś i w najbliższych dniach.
+• Ustaw preferowane dni podlewania i włącz przypomnienia o sprawdzeniu podłoża.
+• Wybierz gatunek z katalogu 150 roślin lub dodaj własną roślinę.
+• Dodaj zdjęcia i notatki, grupuj rośliny według miejsca i przeglądaj historię pielęgnacji.
+• Zapisz podlewanie jednym dotknięciem lub odnotuj podlewanie kilku roślin naraz.
+
+Lista roślin, zdjęcia i historia są zapisywane na urządzeniu. Z dziennika możesz korzystać także bez internetu.
+
+Wersja podstawowa obejmuje sześć miejsc na rośliny. SoilSense Pro usuwa reklamy i limit roślin.
