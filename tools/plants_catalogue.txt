@@ -1,4 +1,4 @@
-# Latin name | English | Polish | German | days | moisture | light | winter factor (optional)
+# Latin name | English | Polish | German | days | moisture | light | winter factor (optional) | aliases=Latin synonyms (optional)
 [SUCCULENT]
 Crassula ovata|Jade plant|Grubosz jajowaty, drzewko szczęścia|Geldbaum, Pfennigbaum|14
 Crassula perforata|String of buttons|Grubosz dziurkowany|Felsen-Dickblatt|14
@@ -8,8 +8,8 @@ Haworthia cooperi|Window haworthia|Haworsja Coopera|Fenster-Haworthie|15|1|B
 Haworthiopsis attenuata|Zebra haworthia|Haworsja pasiasta|Zebra-Haworthie|16|1|B
 Haworthiopsis fasciata|Zebra plant|Haworsja wstęgowata|Zebra-Haworthie, gestreift|16|1|B
 Gasteria bicolor|Lawyer's tongue|Gasteria dwubarwna|Zweifarbige Gasterie|16|1|B
-Sansevieria trifasciata|Snake plant, mother-in-law's tongue|Sansewieria gwinejska, wężownica|Bogenhanf, Schwiegermutterzunge|21|1|M
-Dracaena angolensis|Cylindrical snake plant, Sansevieria cylindrica|Sansewieria cylindryczna|Zylindrischer Bogenhanf|21|1|M
+Sansevieria trifasciata|Snake plant, mother-in-law's tongue|Sansewieria gwinejska, wężownica|Bogenhanf, Schwiegermutterzunge|21|1|M|aliases=Dracaena trifasciata
+Dracaena angolensis|Cylindrical snake plant, Sansevieria cylindrica|Sansewieria cylindryczna|Zylindrischer Bogenhanf|21|1|M|aliases=Sansevieria cylindrica
 Portulacaria afra|Elephant bush|Portulakaria afrykańska|Elefantenbusch|14
 Echeveria elegans|Mexican snowball|Eszeweria wytworna|Elegante Echeverie|14
 Echeveria agavoides|Lipstick echeveria|Eszeweria agawowa|Agaven-Echeverie|14
@@ -48,13 +48,14 @@ Peperomia rotundifolia|Trailing jade peperomia|Peperomia okrągłolistna|Rundbl�
 Tradescantia zebrina|Inch plant|Trzykrotka pasiasta|Zebra-Ampelkraut|7
 Tradescantia pallida|Purple heart|Trzykrotka purpurowa|Purpurblättrige Dreimasterblume|7|2|S
 Tradescantia fluminensis|Small-leaf spiderwort|Trzykrotka wężykowata|Weißblütige Dreimasterblume|7
+Tradescantia spathacea|Oyster plant, Moses-in-the-cradle|Trzykrotka łódkowata, reo meksykańskie|Bootspflanze, Mexikanische Dreimasterblume|8
 Goeppertia orbifolia|Round-leaf calathea|Kalatea okrągłolistna|Rundblättrige Korbmarante|5|3
 Goeppertia makoyana|Peacock calathea|Kalatea Makoya|Pfauen-Korbmarante|5|3
-Goeppertia lancifolia|Rattlesnake calathea|Kalatea lancetolistna|Lanzenblättrige Korbmarante|5|3
+Goeppertia lancifolia|Rattlesnake calathea|Kalatea lancetolistna|Lanzenblättrige Korbmarante|5|3|aliases=Goeppertia insignis
 Goeppertia roseopicta|Rose-painted calathea|Kalatea różowokropkowana|Rosen-Korbmarante|5|3
 Maranta leuconeura|Prayer plant|Maranta biało unerwiona|Pfeilwurz, Gebetspflanze|5|3
 Ctenanthe burle-marxii|Fishbone prayer plant|Ktenante Burle-Marxa|Fischgrätenpflanze|5|3
-Stromanthe thalia|Triostar stromanthe|Stromante krwista|Stromanthe, Blutmarante|5|3
+Stromanthe thalia|Triostar stromanthe|Stromante krwista|Stromanthe, Blutmarante|5|3|aliases=Stromanthe sanguinea
 Chlorophytum comosum|Spider plant|Zielistka Sternberga|Grünlilie|8
 Aglaonema commutatum|Chinese evergreen|Aglaonema zmienna|Kolbenfaden|9|2|L
 Dieffenbachia seguine|Dumb cane|Difenbachia Seguine|Dieffenbachie|7
@@ -63,9 +64,16 @@ Alocasia zebrina|Zebra elephant ear|Alokazja zebrina|Zebra-Alokasie|6
 Alocasia amazonica|African mask plant|Alokazja amazońska|Amazonas-Pfeilblatt|6
 Dracaena fragrans|Corn plant|Dracena wonna|Duftender Drachenbaum|11|2|M
 Dracaena marginata|Madagascar dragon tree|Dracena obrzeżona|Gerandeter Drachenbaum|11
+Dracaena sanderiana|Lucky bamboo|Dracena Sandera, szczęśliwy bambus|Glücksbambus|9|2|M
 Yucca gigantea|Spineless yucca|Jukka gwatemalska|Riesen-Palmlilie|13|1|B|1.4
 Chamaedorea elegans|Parlor palm|Chamedora wytworna|Bergpalme|7|2|M
 Pilea peperomioides|Chinese money plant|Pilea peperomiowata, pieniążek|Ufopflanze, Chinesischer Geldbaum|8
+Pilea cadierei|Aluminum plant|Pilea Kadiera|Aluminiumpflanze, Vietnamesische Kanonierblume|7
+Pachira aquatica|Money tree|Pachira wodna|Glückskastanie|9
+Aspidistra elatior|Cast iron plant|Aspidistra wyniosła|Schusterpalme|12|2|L
+Fittonia albivenis|Nerve plant, mosaic plant|Fitonia białożyłkowa|Mosaikpflanze, Silbernetzblatt|5|3
+Codiaeum variegatum|Croton|Trójskrzyn pstry, kroton|Wunderstrauch, Kroton|6|3
+Strelitzia reginae|Bird of paradise|Strelicja królewska|Königs-Strelitzie, Paradiesvogelblume|7|3|S|1.5
 [FERN]
 Nephrolepis exaltata|Boston fern|Nefrolepis wyniosły|Aufrechter Schwertfarn|5
 Nephrolepis cordifolia|Tuberous sword fern|Nefrolepis sercolistny|Herzblättriger Schwertfarn|5
@@ -149,7 +157,7 @@ Jasminum polyanthum|Pink jasmine|Jaśmin kwiecisty|Vielblütiger Jasmin|5
 Hibiscus rosa-sinensis|Chinese hibiscus|Ketmia róża chińska|Chinesischer Roseneibisch|5|3|S
 Pelargonium zonale|Zonal geranium|Pelargonia pasiasta, rabatowa|Zonal-Pelargonie|7|2|S|1.4
 Impatiens walleriana|Busy Lizzie|Niecierpek Waleriana|Fleißiges Lieschen|4|3
-Abutilon pictum|Flowering maple|Zaślaz malowany, klonik pokojowy|Schönmalve, Zimmerahorn|5
+Abutilon pictum|Flowering maple|Zaślaz malowany, klonik pokojowy|Schönmalve, Zimmerahorn|5|aliases=Callianthe picta
 Aeschynanthus radicans|Lipstick plant|Eszynantus ukorzeniający się|Schamblume|7
 Nematanthus gregarius|Goldfish plant|Nematanthus, złota rybka|Kussmäulchen|7
 Aphelandra squarrosa|Zebra plant|Afelandra stercząca|Zebrapflanze, Glanzkölbchen|5|3

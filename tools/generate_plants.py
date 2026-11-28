@@ -31,6 +31,9 @@ def read_source():
             category = line.removeprefix("[").removesuffix("]")
             continue
         latin, en, pl, de, days, *overrides = (part.strip() for part in line.split("|"))
+        aliases = []
+        if overrides and overrides[-1].startswith("aliases="):
+            aliases = [name.strip() for name in overrides.pop().removeprefix("aliases=").split(",")]
         moisture, light, winter = DEFAULTS[category]
         if overrides:
             moisture = int(overrides[0])
@@ -41,7 +44,7 @@ def read_source():
         if len(overrides) > 3:
             raise ValueError(f"Unexpected columns for {latin}")
         slug_text = unicodedata.normalize("NFKD", latin.replace("×", "x")).casefold()
-        records.append({
+        plant = {
             "id": "_".join(re.findall(r"[a-z0-9]+", slug_text)),
             "latinName": latin,
             "commonNameEn": en,
@@ -52,23 +55,27 @@ def read_source():
             "preferredMoistureBeforeWatering": moisture,
             "lightPreference": LIGHT[light],
             "winterMultiplier": winter,
-        })
+        }
+        if aliases:
+            plant["latinAliases"] = aliases
+        records.append(plant)
     return records
 
 
 def validate(records):
-    if not isinstance(records, list) or len(records) != 150:
-        raise ValueError(f"Expected 150 catalogue entries, found {len(records)}")
+    if not isinstance(records, list) or not records:
+        raise ValueError("The catalogue must contain at least one plant.")
     ids, latin_names = set(), set()
     for plant in records:
         key = plant["id"]
-        latin = unicodedata.normalize("NFC", plant["latinName"].strip().casefold())
         if not re.fullmatch(r"[a-z]+[a-z0-9_]*", key) or key in ids:
             raise ValueError(f"Invalid or duplicate ID: {key}")
-        if not latin or latin in latin_names:
-            raise ValueError(f"Empty or duplicate Latin name: {latin}")
         ids.add(key)
-        latin_names.add(latin)
+        for name in [plant["latinName"], *plant.get("latinAliases", [])]:
+            latin = unicodedata.normalize("NFC", name.strip().casefold())
+            if not latin or latin in latin_names:
+                raise ValueError(f"Empty or duplicate Latin name or synonym: {name}")
+            latin_names.add(latin)
         for locale in ("En", "Pl", "De"):
             name = plant[f"commonName{locale}"]
             if not isinstance(name, str) or not name.strip():

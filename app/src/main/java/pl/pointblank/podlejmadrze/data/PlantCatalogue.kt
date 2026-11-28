@@ -37,6 +37,9 @@ class PlantCatalogue(private val context: Context) {
                 preferredMoisture = record.getInt("preferredMoistureBeforeWatering"),
                 light = LightPreference.valueOf(record.getString("lightPreference")),
                 winterMultiplier = record.getDouble("winterMultiplier"),
+                latinAliases = record.optJSONArray("latinAliases")?.let { aliases ->
+                    List(aliases.length(), aliases::getString)
+                }.orEmpty(),
             )
         }
     }

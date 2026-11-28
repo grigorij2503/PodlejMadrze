@@ -35,6 +35,17 @@
     <string name="photo">Plant photo</string>
     <string name="take_photo">Take photo</string>
     <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="gallery_launch_failed">Could not open the photo picker. Try again or take a photo.</string>
+    <string name="identify_plant_photo">Identify from photo</string>
+    <string name="identify_photo_hint">Use a clear photo of one plant, with its leaves or flowers in view. The photo is analysed on this device.</string>
+    <string name="identifying_plant">Identifying plant…</string>
+    <string name="identify_failed">This photo could not be analysed. Try another photo.</string>
+    <string name="identify_no_match">No clear match. Try a close-up of a leaf or flower.</string>
+    <string name="identify_matches">Possible matches</string>
+    <string name="identify_uncertain">The match is uncertain. Try a close-up of a leaf or flower.</string>
+    <string name="identify_custom_match">Add as a custom plant</string>
+    <string name="identify_choose_manually">Choose from catalogue</string>
+    <string name="identify_model_credit" translatable="false">Iris 9 · brunopaiva15 · CC BY 4.0</string>
     <string name="camera_launch_failed">Could not open the camera. Try again or choose a photo from the gallery.</string>
     <string name="camera_permission_needed">Allow camera access to take plant photos.</string>
     <string name="open_app_settings">Open app settings</string>

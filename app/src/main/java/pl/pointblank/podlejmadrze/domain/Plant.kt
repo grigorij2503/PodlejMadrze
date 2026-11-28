@@ -21,7 +21,10 @@ data class Species(
     val preferredMoisture: Int,
     val light: LightPreference,
     val winterMultiplier: Double,
+    val latinAliases: List<String> = emptyList(),
 ) {
+    val scientificNames: List<String> get() = listOf(latinName) + latinAliases
+
     fun commonName(locale: Locale): String = when (locale.language) {
         "pl" -> commonNamePl
         "de" -> commonNameDe

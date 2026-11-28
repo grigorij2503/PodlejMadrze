@@ -1,14 +1,6 @@
 package pl.pointblank.podlejmadrze.ui
 
-import android.Manifest
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +34,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -57,16 +48,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import java.text.Collator
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import pl.pointblank.podlejmadrze.R
-import pl.pointblank.podlejmadrze.data.createCameraFile
-import pl.pointblank.podlejmadrze.data.discardCameraFile
 import pl.pointblank.podlejmadrze.data.searchWords
 import pl.pointblank.podlejmadrze.domain.PhotoChange
 import pl.pointblank.podlejmadrze.domain.Plant
@@ -77,17 +60,54 @@ import pl.pointblank.podlejmadrze.domain.Species
 fun AddPlantScreen(
     catalogue: CatalogueState,
     onBack: () -> Unit,
-    onSpecies: (String) -> Unit,
-    onCustom: () -> Unit,
+    onSpecies: (String, String?) -> Unit,
+    onCustom: (String?, String?) -> Unit,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var query by rememberSaveable { mutableStateOf("") }
+    var identifying by rememberSaveable { mutableStateOf(false) }
+    var photoUri by rememberSaveable { mutableStateOf<String?>(null) }
+    fun selectPhoto(uri: String?) {
+        if (photoUri != uri) discardDraftPhoto(context, scope, photoUri)
+        photoUri = uri
+    }
+    val picker = rememberPlantPhotoPicker(onPhoto = ::selectPhoto)
+    val leave: () -> Unit = {
+        if (!picker.busy) {
+            if (identifying) identifying = false
+            else {
+                selectPhoto(null)
+                onBack()
+            }
+        }
+    }
+    BackHandler(enabled = picker.busy || identifying || photoUri != null, onBack = leave)
+
+    fun takeSelectedPhoto(): String? {
+        val selected = photoUri
+        photoUri = null
+        identifying = false
+        return selected
+    }
+
+    if (identifying) {
+        PlantRecognitionScreen(
+            catalogue.entries, photoUri, picker,
+            onRemove = { selectPhoto(null) }, onBack = leave,
+            onSpecies = { onSpecies(it, takeSelectedPhoto()) },
+            onCustom = { onCustom(takeSelectedPhoto(), it) },
+        )
+        return
+    }
+
     val locale = currentLocale()
     val index = remember(catalogue.entries, locale) {
         val collator = Collator.getInstance(locale)
         catalogue.entries.sortedWith { first, second ->
             collator.compare(first.commonName(locale), second.commonName(locale))
         }.map { species ->
-            species to listOf(species.commonNameEn, species.commonNamePl, species.commonNameDe, species.latinName)
+            species to (listOf(species.commonNameEn, species.commonNamePl, species.commonNameDe) + species.scientificNames)
                 .flatMap(String::searchWords)
         }
     }
@@ -96,9 +116,14 @@ fun AddPlantScreen(
         index.filter { (_, nameWords) -> terms.all { term -> nameWords.any { term in it } } }.map { it.first }
     }
 
-    Scaffold(topBar = { SoilTopBar(stringResource(R.string.add_plant), onBack) }) { padding ->
+    Scaffold(topBar = { SoilTopBar(stringResource(R.string.add_plant), leave) }) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.widthIn(max = 640.dp).fillMaxSize().padding(horizontal = 20.dp)) {
+                Button(
+                    enabled = !catalogue.loading,
+                    onClick = { identifying = true },
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                ) { Text(stringResource(R.string.identify_plant_photo)) }
                 Text(stringResource(R.string.browse_catalogue), style = MaterialTheme.typography.headlineMedium)
                 OutlinedTextField(
                     value = query,
@@ -115,7 +140,10 @@ fun AddPlantScreen(
                         }
                     },
                 )
-                OutlinedButton(onClick = onCustom, modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                OutlinedButton(
+                    onClick = { onCustom(takeSelectedPhoto(), null) },
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                ) {
                     Icon(Icons.Default.Add, contentDescription = null)
                     Text(stringResource(R.string.custom_plant), Modifier.padding(start = 8.dp))
                 }
@@ -125,24 +153,28 @@ fun AddPlantScreen(
                     filtered.isEmpty() -> Text(stringResource(R.string.no_species), Modifier.padding(top = 12.dp))
                     else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         items(filtered, key = Species::id) { species ->
-                            Surface(
-                                onClick = { onSpecies(species.id) },
-                                shape = RoundedCornerShape(14.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            ) {
-                                Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                                    Text(species.commonName(locale), style = MaterialTheme.typography.titleMedium)
-                                    Text(
-                                        species.latinName, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
-                                }
+                            PlantSpeciesOption(species.commonName(locale), species.latinName) {
+                                onSpecies(species.id, takeSelectedPhoto())
                             }
                         }
                         item { Spacer(Modifier.height(12.dp)) }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+internal fun PlantSpeciesOption(title: String, subtitle: String, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Column(Modifier.fillMaxWidth().padding(14.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -154,79 +186,36 @@ fun PlantFormScreen(
     existing: Plant?,
     busy: Boolean,
     onBack: () -> Unit,
+    initialPhoto: String? = null,
+    initialName: String? = null,
     onSave: (PlantDraft, PhotoChange) -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val locale = currentLocale()
     val defaultName = species?.commonName(locale)?.substringBefore(',').orEmpty()
-    var name by rememberSaveable { mutableStateOf(existing?.name ?: defaultName) }
+    var name by rememberSaveable { mutableStateOf(existing?.name ?: initialName ?: defaultName) }
     var location by rememberSaveable { mutableStateOf(existing?.location.orEmpty()) }
     var notes by rememberSaveable { mutableStateOf(existing?.notes.orEmpty()) }
     var interval by rememberSaveable { mutableStateOf((species?.baseIntervalDays ?: 7).toString()) }
     var preferred by rememberSaveable { mutableIntStateOf(species?.preferredMoisture ?: 2) }
-    var photoUri by rememberSaveable { mutableStateOf<String?>(null) }
+    var photoUri by rememberSaveable { mutableStateOf(initialPhoto) }
     var removePhoto by rememberSaveable { mutableStateOf(false) }
-    var pendingCapture by rememberSaveable { mutableStateOf<String?>(null) }
-    var preparingCapture by remember { mutableStateOf(false) }
-    var cameraError by rememberSaveable { mutableStateOf<Int?>(null) }
 
     fun selectPhoto(uri: String?) {
-        val previous = photoUri
+        if (photoUri != uri) discardDraftPhoto(context, scope, photoUri)
         photoUri = uri
         removePhoto = uri == null
-        if (previous != null && previous != uri) scope.launch { discardCameraFile(context, previous.toUri()) }
     }
-
-    val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) selectPhoto(uri.toString())
-    }
-    val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { captured ->
-        val uri = pendingCapture
-        pendingCapture = null
-        if (uri != null) {
-            if (captured) selectPhoto(uri)
-            else scope.launch { discardCameraFile(context, uri.toUri()) }
-        }
-    }
-
-    fun openCamera() {
-        if (preparingCapture || pendingCapture != null || busy) return
-        cameraError = null
-        preparingCapture = true
-        scope.launch {
-            try {
-                val uri = createCameraFile(context)
-                pendingCapture = uri.toString()
-                takePicture.launch(uri)
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                val uri = pendingCapture
-                pendingCapture = null
-                cameraError = R.string.camera_launch_failed
-                if (uri != null) discardCameraFile(context, uri.toUri())
-            } finally {
-                preparingCapture = false
-            }
-        }
-    }
-
-    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) openCamera() else cameraError = R.string.camera_permission_needed
-    }
+    val picker = rememberPlantPhotoPicker(busy, ::selectPhoto)
     val leaveForm: () -> Unit = {
-        val uri = photoUri
-        if (uri != null && !busy) {
-            scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                withContext(NonCancellable) { discardCameraFile(context, uri.toUri()) }
-            }
+        if (!picker.busy) {
+            discardDraftPhoto(context, scope, photoUri)
+            onBack()
         }
-        onBack()
     }
-    BackHandler(enabled = !busy && photoUri != null, onBack = leaveForm)
+    BackHandler(enabled = picker.busy || photoUri != null, onBack = leaveForm)
 
-    val photoBusy = busy || preparingCapture || pendingCapture != null
     val shownPhoto = existing?.photoName?.takeUnless { removePhoto }
     val hasPhoto = photoUri != null || shownPhoto != null
     val custom = species == null && existing == null
@@ -289,40 +278,9 @@ fun PlantFormScreen(
                     label = stringResource(R.string.photo), pickedUri = photoUri,
                 )
             }
-            FlowRow(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
-                    OutlinedButton(enabled = !photoBusy, onClick = {
-                        if (context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                            openCamera()
-                        } else {
-                            cameraPermission.launch(Manifest.permission.CAMERA)
-                        }
-                    }) {
-                        Text(stringResource(R.string.take_photo))
-                    }
-                }
-                OutlinedButton(enabled = !photoBusy, onClick = {
-                    cameraError = null
-                    photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                }) {
-                    Text(stringResource(R.string.choose_from_gallery))
-                }
-                if (hasPhoto) {
-                    TextButton(enabled = !photoBusy, onClick = { selectPhoto(null) }) {
-                        Text(stringResource(R.string.remove_photo))
-                    }
-                }
-            }
-            cameraError?.let { message ->
-                Text(stringResource(message), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-                if (message == R.string.camera_permission_needed) {
-                    TextButton(onClick = {
-                        context.startActivity(Intent(ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
-                    }) { Text(stringResource(R.string.open_app_settings)) }
-                }
-            }
+            PlantPhotoButtons(picker, onRemove = if (hasPhoto) ({ selectPhoto(null) }) else null)
             Button(
-                enabled = !photoBusy && name.isNotBlank() && (!custom || intervalValid),
+                enabled = !picker.busy && name.isNotBlank() && (!custom || intervalValid),
                 modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
                 onClick = {
                     val photo = photoUri?.let(PhotoChange::Import)

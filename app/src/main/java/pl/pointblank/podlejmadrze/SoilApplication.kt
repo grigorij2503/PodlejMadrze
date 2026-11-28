@@ -10,6 +10,7 @@ import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import pl.pointblank.podlejmadrze.data.PlantCatalogue
+import pl.pointblank.podlejmadrze.data.PlantPhotoIdentifier
 import pl.pointblank.podlejmadrze.data.PlantPhotoStore
 import pl.pointblank.podlejmadrze.data.RoomPlantRepository
 import pl.pointblank.podlejmadrze.data.SoilDatabase
@@ -39,6 +40,7 @@ private val appModule = module {
     single { Room.databaseBuilder(androidContext(), SoilDatabase::class.java, "soil_sense.db").build() }
     single { AdaptiveWateringCalculator() }
     single { PlantCatalogue(androidContext()) }
+    single { PlantPhotoIdentifier(androidContext()) }
     single { PlantPhotoStore(androidContext()) }
     single<WateringPreferences> { StoredWateringPreferences(androidContext()) }
     single<PlantRepository> { RoomPlantRepository(get(), get(), get(), get(), get()) }

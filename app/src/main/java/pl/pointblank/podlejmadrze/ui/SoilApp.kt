@@ -1,6 +1,7 @@
 package pl.pointblank.podlejmadrze.ui
 
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -48,8 +49,8 @@ import pl.pointblank.podlejmadrze.monetization.RewardResult
 
 private const val GARDEN = "garden"
 private const val CATALOGUE = "catalogue"
-private const val CUSTOM = "form/custom"
-private const val SPECIES_FORM = "form/species/{speciesId}"
+private const val CUSTOM = "form/custom?photo={photo}&name={name}"
+private const val SPECIES_FORM = "form/species/{speciesId}?photo={photo}"
 private const val DETAILS = "plant/{id}"
 private const val EDIT = "plant/{id}/edit"
 private const val SETTINGS = "settings"
@@ -172,17 +173,29 @@ fun SoilApp(
             composable(CATALOGUE) {
                 AddPlantScreen(
                     catalogue, onBack,
-                    onSpecies = { nav.navigate("form/species/$it") { launchSingleTop = true } },
-                    onCustom = { nav.navigate(CUSTOM) { launchSingleTop = true } },
+                    onSpecies = { id, photo ->
+                        nav.navigate(plantFormRoute("form/species/${Uri.encode(id)}", photo)) { launchSingleTop = true }
+                    },
+                    onCustom = { photo, name ->
+                        nav.navigate(plantFormRoute("form/custom", photo, name)) { launchSingleTop = true }
+                    },
                 )
             }
-            composable(CUSTOM) {
-                PlantFormScreen(null, null, busy, onBack, onSave = viewModel::addPlant)
+            composable(CUSTOM, arguments = listOf(optionalFormArgument("photo"), optionalFormArgument("name"))) { entry ->
+                PlantFormScreen(
+                    null, null, busy, onBack,
+                    initialPhoto = entry.arguments?.getString("photo"),
+                    initialName = entry.arguments?.getString("name"),
+                    onSave = viewModel::addPlant,
+                )
             }
-            composable(SPECIES_FORM) { entry ->
+            composable(SPECIES_FORM, arguments = listOf(optionalFormArgument("photo"))) { entry ->
                 val species = catalogue.entries.find { it.id == entry.arguments?.getString("speciesId") }
                 if (species != null) {
-                    PlantFormScreen(species, null, busy, onBack, onSave = viewModel::addPlant)
+                    PlantFormScreen(
+                        species, null, busy, onBack, initialPhoto = entry.arguments?.getString("photo"),
+                        onSave = viewModel::addPlant,
+                    )
                 } else {
                     WaitingScreen(R.string.add_plant, onBack, if (!catalogue.loading) R.string.catalogue_error else null)
                 }
@@ -261,6 +274,18 @@ fun SoilApp(
             },
         )
     }
+}
+
+private fun plantFormRoute(path: String, photo: String?, name: String? = null): String =
+    Uri.parse(path).buildUpon().apply {
+        if (photo != null) appendQueryParameter("photo", photo)
+        if (name != null) appendQueryParameter("name", name)
+    }.build().toString()
+
+private fun optionalFormArgument(argument: String) = navArgument(argument) {
+    type = NavType.StringType
+    nullable = true
+    defaultValue = null
 }
 
 private data class LoadedDetails(val details: PlantDetails?)

@@ -32,6 +32,16 @@
     <string name="photo">Zdjęcie rośliny</string>
     <string name="take_photo">Zrób zdjęcie</string>
     <string name="choose_from_gallery">Wybierz z galerii</string>
+    <string name="gallery_launch_failed">Nie udało się otworzyć galerii. Spróbuj ponownie lub zrób zdjęcie.</string>
+    <string name="identify_plant_photo">Rozpoznaj ze zdjęcia</string>
+    <string name="identify_photo_hint">Wybierz wyraźne zdjęcie jednej rośliny z widocznymi liśćmi lub kwiatami. Analiza odbywa się na urządzeniu.</string>
+    <string name="identifying_plant">Rozpoznawanie rośliny…</string>
+    <string name="identify_failed">Nie udało się przeanalizować zdjęcia. Spróbuj z innym zdjęciem.</string>
+    <string name="identify_no_match">Brak wyraźnego dopasowania. Spróbuj zrobić zbliżenie liścia lub kwiatu.</string>
+    <string name="identify_matches">Możliwe dopasowania</string>
+    <string name="identify_uncertain">Dopasowanie jest niepewne. Spróbuj zrobić zbliżenie liścia lub kwiatu.</string>
+    <string name="identify_custom_match">Dodaj jako własną roślinę</string>
+    <string name="identify_choose_manually">Wybierz z katalogu</string>
     <string name="camera_launch_failed">Nie udało się uruchomić aparatu. Spróbuj ponownie lub wybierz zdjęcie z galerii.</string>
     <string name="camera_permission_needed">Zezwól na dostęp do aparatu, aby robić zdjęcia roślin.</string>
     <string name="open_app_settings">Otwórz ustawienia aplikacji</string>

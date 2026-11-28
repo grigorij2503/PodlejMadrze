@@ -6,11 +6,12 @@ PodlejMądrze to dziennik pielęgnacji roślin doniczkowych na Androida. Aplikac
 
 ## Funkcje
 
-- Katalog 150 roślin z nazwami po polsku, angielsku i niemiecku oraz możliwość dodania własnej rośliny.
+- Katalog 158 roślin z nazwami po polsku, angielsku i niemiecku oraz możliwość dodania własnej rośliny.
 - Kontrola wilgotności w skali 1–5, historia podlewania i adaptacyjne terminy następnych kontroli.
 - Preferowane dni podlewania, zapis jednym dotknięciem z opcją cofnięcia i grupowe podlewanie roślin z terminem na dziś lub zaległym.
 - Grupowanie według miejsca oraz lista roślin do sprawdzenia w ciągu najbliższych dwóch dni.
 - Zdjęcia z aparatu lub galerii i opcjonalne przypomnienia o sprawdzaniu podłoża. Na Androidzie 13 i nowszym aplikacja prosi o powiadomienia przy pierwszym uruchomieniu. Prośba o dostęp do aparatu pojawia się przy robieniu zdjęcia.
+- Rozpoznawanie roślin ze zdjęcia na urządzeniu. Po wybraniu gatunku z katalogu aplikacja uzupełnia startowe ustawienia pielęgnacji. Dołączony model Iris 9 opracował brunopaiva15. [Źródło modelu](https://huggingface.co/brunopaiva15/iris) · [Licencja CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Uruchomienie
 

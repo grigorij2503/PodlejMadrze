@@ -105,7 +105,10 @@
     "baseIntervalDays": 21,
     "preferredMoistureBeforeWatering": 1,
     "lightPreference": "MEDIUM",
-    "winterMultiplier": 1.5
+    "winterMultiplier": 1.5,
+    "latinAliases": [
+      "Dracaena trifasciata"
+    ]
   },
   {
     "id": "dracaena_angolensis",
@@ -117,7 +120,10 @@
     "baseIntervalDays": 21,
     "preferredMoistureBeforeWatering": 1,
     "lightPreference": "MEDIUM",
-    "winterMultiplier": 1.5
+    "winterMultiplier": 1.5,
+    "latinAliases": [
+      "Sansevieria cylindrica"
+    ]
   },
   {
     "id": "portulacaria_afra",
@@ -564,6 +570,18 @@
     "winterMultiplier": 1.2
   },
   {
+    "id": "tradescantia_spathacea",
+    "latinName": "Tradescantia spathacea",
+    "commonNameEn": "Oyster plant, Moses-in-the-cradle",
+    "commonNamePl": "Trzykrotka łódkowata, reo meksykańskie",
+    "commonNameDe": "Bootspflanze, Mexikanische Dreimasterblume",
+    "category": "TROPICAL",
+    "baseIntervalDays": 8,
+    "preferredMoistureBeforeWatering": 2,
+    "lightPreference": "BRIGHT_INDIRECT",
+    "winterMultiplier": 1.2
+  },
+  {
     "id": "goeppertia_orbifolia",
     "latinName": "Goeppertia orbifolia",
     "commonNameEn": "Round-leaf calathea",
@@ -597,7 +615,10 @@
     "baseIntervalDays": 5,
     "preferredMoistureBeforeWatering": 3,
     "lightPreference": "BRIGHT_INDIRECT",
-    "winterMultiplier": 1.2
+    "winterMultiplier": 1.2,
+    "latinAliases": [
+      "Goeppertia insignis"
+    ]
   },
   {
     "id": "goeppertia_roseopicta",
@@ -645,7 +666,10 @@
     "baseIntervalDays": 5,
     "preferredMoistureBeforeWatering": 3,
     "lightPreference": "BRIGHT_INDIRECT",
-    "winterMultiplier": 1.2
+    "winterMultiplier": 1.2,
+    "latinAliases": [
+      "Stromanthe sanguinea"
+    ]
   },
   {
     "id": "chlorophytum_comosum",
@@ -744,6 +768,18 @@
     "winterMultiplier": 1.2
   },
   {
+    "id": "dracaena_sanderiana",
+    "latinName": "Dracaena sanderiana",
+    "commonNameEn": "Lucky bamboo",
+    "commonNamePl": "Dracena Sandera, szczęśliwy bambus",
+    "commonNameDe": "Glücksbambus",
+    "category": "TROPICAL",
+    "baseIntervalDays": 9,
+    "preferredMoistureBeforeWatering": 2,
+    "lightPreference": "MEDIUM",
+    "winterMultiplier": 1.2
+  },
+  {
     "id": "yucca_gigantea",
     "latinName": "Yucca gigantea",
     "commonNameEn": "Spineless yucca",
@@ -778,6 +814,78 @@
     "preferredMoistureBeforeWatering": 2,
     "lightPreference": "BRIGHT_INDIRECT",
     "winterMultiplier": 1.2
+  },
+  {
+    "id": "pilea_cadierei",
+    "latinName": "Pilea cadierei",
+    "commonNameEn": "Aluminum plant",
+    "commonNamePl": "Pilea Kadiera",
+    "commonNameDe": "Aluminiumpflanze, Vietnamesische Kanonierblume",
+    "category": "TROPICAL",
+    "baseIntervalDays": 7,
+    "preferredMoistureBeforeWatering": 2,
+    "lightPreference": "BRIGHT_INDIRECT",
+    "winterMultiplier": 1.2
+  },
+  {
+    "id": "pachira_aquatica",
+    "latinName": "Pachira aquatica",
+    "commonNameEn": "Money tree",
+    "commonNamePl": "Pachira wodna",
+    "commonNameDe": "Glückskastanie",
+    "category": "TROPICAL",
+    "baseIntervalDays": 9,
+    "preferredMoistureBeforeWatering": 2,
+    "lightPreference": "BRIGHT_INDIRECT",
+    "winterMultiplier": 1.2
+  },
+  {
+    "id": "aspidistra_elatior",
+    "latinName": "Aspidistra elatior",
+    "commonNameEn": "Cast iron plant",
+    "commonNamePl": "Aspidistra wyniosła",
+    "commonNameDe": "Schusterpalme",
+    "category": "TROPICAL",
+    "baseIntervalDays": 12,
+    "preferredMoistureBeforeWatering": 2,
+    "lightPreference": "LOW",
+    "winterMultiplier": 1.2
+  },
+  {
+    "id": "fittonia_albivenis",
+    "latinName": "Fittonia albivenis",
+    "commonNameEn": "Nerve plant, mosaic plant",
+    "commonNamePl": "Fitonia białożyłkowa",
+    "commonNameDe": "Mosaikpflanze, Silbernetzblatt",
+    "category": "TROPICAL",
+    "baseIntervalDays": 5,
+    "preferredMoistureBeforeWatering": 3,
+    "lightPreference": "BRIGHT_INDIRECT",
+    "winterMultiplier": 1.2
+  },
+  {
+    "id": "codiaeum_variegatum",
+    "latinName": "Codiaeum variegatum",
+    "commonNameEn": "Croton",
+    "commonNamePl": "Trójskrzyn pstry, kroton",
+    "commonNameDe": "Wunderstrauch, Kroton",
+    "category": "TROPICAL",
+    "baseIntervalDays": 6,
+    "preferredMoistureBeforeWatering": 3,
+    "lightPreference": "BRIGHT_INDIRECT",
+    "winterMultiplier": 1.2
+  },
+  {
+    "id": "strelitzia_reginae",
+    "latinName": "Strelitzia reginae",
+    "commonNameEn": "Bird of paradise",
+    "commonNamePl": "Strelicja królewska",
+    "commonNameDe": "Königs-Strelitzie, Paradiesvogelblume",
+    "category": "TROPICAL",
+    "baseIntervalDays": 7,
+    "preferredMoistureBeforeWatering": 3,
+    "lightPreference": "DIRECT_SUN",
+    "winterMultiplier": 1.5
   },
   {
     "id": "nephrolepis_exaltata",
@@ -1737,7 +1845,10 @@
     "baseIntervalDays": 5,
     "preferredMoistureBeforeWatering": 2,
     "lightPreference": "BRIGHT_INDIRECT",
-    "winterMultiplier": 1.2
+    "winterMultiplier": 1.2,
+    "latinAliases": [
+      "Callianthe picta"
+    ]
   },
   {
     "id": "aeschynanthus_radicans",

@@ -13,6 +13,8 @@ python tools/generate_plants.py --check
 
 On macOS or Linux, use `./gradlew` and `python3`. The app supports Android 8.0 (API 26) and later. The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
+Run Android device tests on a physical phone connected through ADB. For photo identification, check a real photo from the gallery, the camera flow, and that the selected match carries the photo into the plant form. A separate debug application ID lets you test alongside an existing installation.
+
 ## Release build
 
 The application ID and Kotlin namespace are `pl.pointblank.podlejmadrze`, following the same `pl.pointblank` prefix as Planszowsky. Android treats the old development package `pl.podlejmadrze.soilsense` as a separate installation with its own local data. [Android application IDs](https://developer.android.com/build/configure-app-module)
@@ -24,8 +26,9 @@ Use `:app:bundleRelease` to build the release App Bundle. The release build enab
 - Compose and Material 3 render light and dark botanical themes. `PlantsViewModel` observes Room flows, sorts the dashboard by the earliest due date, and dispatches user actions through `PlantRepository`. Koin wires the ViewModel, Room, catalogue, reminders, and monetization managers.
 - The domain layer holds plant and settings models and the Android-independent `AdaptiveWateringCalculator`. The repository applies calculator results and inserts the corresponding history entry in one Room transaction. The plant cap is checked inside the same transaction as a plant insert.
 - Preferred watering weekdays are stored separately in AndroidX Preferences DataStore and combined with the existing Room settings.
-- The bundled catalogue is read once per process from `app/src/main/assets/plants_db.json`. Search indexes all three common names and the Latin name and ignores accents and case. Edit `tools/plants_catalogue.txt` and run `python tools/generate_plants.py` to regenerate the asset. The generator parses the written JSON and checks its count, unique IDs and Latin names, names in all three languages, and valid care fields. Intervals and light preferences are starting values for potted conditions. [RHS cacti and succulent care](https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide) · [RHS winter houseplant care](https://www.rhs.org.uk/advice/in-month/november/greenhouse%2C-conservatory-and-houseplants)
+- The bundled catalogue is read once per process from `app/src/main/assets/plants_db.json`. Search indexes the three common names, Latin name, and any Latin synonyms and ignores accents and case. Photo identification also matches these synonyms to the existing species ID. Edit `tools/plants_catalogue.txt` and run `python tools/generate_plants.py` to regenerate the asset. The generator checks for unique IDs and scientific names, names in all three languages, and valid care fields. Intervals and light preferences are starting values for potted conditions. [Kew Plants of the World Online](https://powo.science.kew.org/) · [RHS winter houseplant care](https://www.rhs.org.uk/advice/in-month/november/greenhouse%2C-conservatory-and-houseplants)
 - Plant forms can take a full-resolution photo with the device camera or select one with the Android Photo Picker. Camera captures use a private temporary file. Both paths import a resized, correctly oriented copy into the app’s private `plant_photos` directory. Replacing or deleting a photo removes the previous local copy. Android backup is disabled for the app’s local data. [Activity Result photo contracts](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts)
+- Photo identification runs on-device using the bundled Iris 9 model and LiteRT. It offers ranked suggestions for the user to confirm. Matches from the catalogue use its care defaults. Other suggestions can be saved as custom plants. [Iris 9 model and licence](https://huggingface.co/brunopaiva15/iris)
 
 ## Room schema v1
 
@@ -92,7 +95,7 @@ The startup animation matches the Point Blank Studio branding in Planszowsky. Th
 ## MVP checklist
 
 - [x] Initialize Git and protect local configuration and signing files.
-- [x] Bundle and validate 150 unique EN, PL, and DE plant entries.
+- [x] Bundle and validate plant entries with EN, PL, and DE names.
 - [x] Add catalogue search, custom plants, the dashboard, details, gallery photos, and history.
 - [x] Implement Room persistence, adaptive learning, and WorkManager summaries.
 - [x] Localize screens, alerts, and notifications in English, Polish, and German.

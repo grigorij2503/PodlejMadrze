@@ -32,6 +32,16 @@
     <string name="photo">Pflanzenfoto</string>
     <string name="take_photo">Foto aufnehmen</string>
     <string name="choose_from_gallery">Aus Galerie auswählen</string>
+    <string name="gallery_launch_failed">Die Fotoauswahl konnte nicht geöffnet werden. Versuche es erneut oder nimm ein Foto auf.</string>
+    <string name="identify_plant_photo">Auf Foto bestimmen</string>
+    <string name="identify_photo_hint">Wähle ein scharfes Foto einer einzelnen Pflanze mit sichtbaren Blättern oder Blüten. Das Foto wird auf diesem Gerät ausgewertet.</string>
+    <string name="identifying_plant">Pflanze wird bestimmt…</string>
+    <string name="identify_failed">Das Foto konnte nicht ausgewertet werden. Versuche es mit einem anderen Foto.</string>
+    <string name="identify_no_match">Keine eindeutige Zuordnung. Versuche es mit einer Nahaufnahme eines Blatts oder einer Blüte.</string>
+    <string name="identify_matches">Mögliche Treffer</string>
+    <string name="identify_uncertain">Die Zuordnung ist unsicher. Versuche es mit einer Nahaufnahme eines Blatts oder einer Blüte.</string>
+    <string name="identify_custom_match">Als eigene Pflanze hinzufügen</string>
+    <string name="identify_choose_manually">Aus dem Katalog auswählen</string>
     <string name="camera_launch_failed">Die Kamera konnte nicht geöffnet werden. Versuche es erneut oder wähle ein Foto aus der Galerie.</string>
     <string name="camera_permission_needed">Erlaube den Kamerazugriff, um Pflanzenfotos aufzunehmen.</string>
     <string name="open_app_settings">App-Einstellungen öffnen</string>

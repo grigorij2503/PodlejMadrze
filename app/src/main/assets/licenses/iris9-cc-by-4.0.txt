@@ -1,0 +1,6 @@
+Iris 9 by brunopaiva15
+Source: https://huggingface.co/brunopaiva15/iris/tree/7e618aa1f55a59a7ba62b88ec9164237c30b6bcd
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The plants.tflite weights, labels.txt, and model.json are redistributed unchanged.
