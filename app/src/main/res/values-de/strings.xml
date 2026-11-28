@@ -24,6 +24,11 @@
     <string name="search_species">Nach Trivialnamen oder botanischem Namen suchen</string>
     <string name="custom_plant">Eigene Pflanze hinzufügen</string>
     <string name="no_species">Keine Pflanze passt zu deiner Suche.</string>
+    <string name="report_missing_plant">Fehlende Pflanze vorschlagen</string>
+    <string name="catalogue_suggestion_subject">Vorschlag für den Pflanzenkatalog</string>
+    <string name="catalogue_suggestion_draft">An %1$s\nBetreff %2$s\n\n%3$s</string>
+    <string name="catalogue_suggestion_no_mail_app">Keine E-Mail-App verfügbar</string>
+    <string name="catalogue_suggestion_copy">Vorschlag kopieren</string>
     <string name="catalogue_error">Der Pflanzenkatalog konnte nicht geöffnet werden.</string>
     <string name="plant_name">Pflanzenname</string>
     <string name="location">Standort</string>

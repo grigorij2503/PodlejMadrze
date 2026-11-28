@@ -150,7 +150,10 @@ fun AddPlantScreen(
                 when {
                     catalogue.loading -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                     catalogue.failed -> Text(stringResource(R.string.catalogue_error), color = MaterialTheme.colorScheme.error)
-                    filtered.isEmpty() -> Text(stringResource(R.string.no_species), Modifier.padding(top = 12.dp))
+                    filtered.isEmpty() -> Column(Modifier.padding(top = 12.dp)) {
+                        Text(stringResource(R.string.no_species))
+                        if (query.isNotBlank()) ReportMissingPlantButton(query)
+                    }
                     else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                         items(filtered, key = Species::id) { species ->
                             PlantSpeciesOption(species.commonName(locale), species.latinName) {

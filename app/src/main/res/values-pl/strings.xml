@@ -24,6 +24,11 @@
     <string name="search_species">Szukaj po nazwie zwyczajowej lub łacińskiej</string>
     <string name="custom_plant">Dodaj własną roślinę</string>
     <string name="no_species">Nie znaleziono roślin pasujących do wyszukiwania.</string>
+    <string name="report_missing_plant">Zgłoś brakującą roślinę</string>
+    <string name="catalogue_suggestion_subject">Propozycja do katalogu</string>
+    <string name="catalogue_suggestion_draft">Adres %1$s\nTemat %2$s\n\n%3$s</string>
+    <string name="catalogue_suggestion_no_mail_app">Brak aplikacji pocztowej</string>
+    <string name="catalogue_suggestion_copy">Kopiuj zgłoszenie</string>
     <string name="catalogue_error">Nie udało się otworzyć katalogu roślin.</string>
     <string name="plant_name">Nazwa rośliny</string>
     <string name="location">Miejsce</string>

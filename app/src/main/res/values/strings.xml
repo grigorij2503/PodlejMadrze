@@ -27,6 +27,12 @@
     <string name="search_species">Search by common or Latin name</string>
     <string name="custom_plant">Add a custom plant</string>
     <string name="no_species">No plants match your search.</string>
+    <string name="report_missing_plant">Suggest a missing plant</string>
+    <string name="catalogue_suggestion_email" translatable="false">programista.grzegorz@gmail.com</string>
+    <string name="catalogue_suggestion_subject">Catalogue suggestion</string>
+    <string name="catalogue_suggestion_draft">To %1$s\nSubject %2$s\n\n%3$s</string>
+    <string name="catalogue_suggestion_no_mail_app">No email app available</string>
+    <string name="catalogue_suggestion_copy">Copy suggestion</string>
     <string name="catalogue_error">The plant catalogue could not be opened.</string>
     <string name="plant_name">Plant name</string>
     <string name="location">Location</string>

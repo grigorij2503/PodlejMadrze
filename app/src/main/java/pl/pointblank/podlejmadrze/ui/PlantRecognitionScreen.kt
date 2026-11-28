@@ -107,7 +107,10 @@ internal fun PlantRecognitionScreen(
                                 if (species != null) {
                                     PlantSpeciesOption(species.commonName(locale), species.latinName) { onSpecies(species.id) }
                                 } else {
-                                    PlantSpeciesOption(name, stringResource(R.string.identify_custom_match)) { onCustom(name) }
+                                    Column {
+                                        PlantSpeciesOption(name, stringResource(R.string.identify_custom_match)) { onCustom(name) }
+                                        ReportMissingPlantButton(name, enabled = !picker.busy)
+                                    }
                                 }
                             }
                         }
