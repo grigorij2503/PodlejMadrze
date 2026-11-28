@@ -4,4 +4,12 @@
         <item name="android:windowBackground">#F8F8EF</item>
         <item name="android:colorAccent">#365C3B</item>
     </style>
+
+    <style name="Theme.SoilSense.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/point_blank_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.SoilSense</item>
+    </style>
+
+    <color name="point_blank_background">#050505</color>
 </resources>

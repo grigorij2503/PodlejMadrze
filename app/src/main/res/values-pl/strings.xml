@@ -4,6 +4,7 @@
     <string name="light_preference">Zapotrzebowanie na światło</string>
     <string name="loading_ad">Wczytywanie filmu…</string>
     <string name="app_name">PodlejMądrze</string>
+    <string name="privacy_policy">Polityka prywatności</string>
     <string name="app_subtitle">Dziennik pielęgnacji roślin</string>
     <string name="my_plants">Moje rośliny</string>
     <string name="settings">Ustawienia</string>
@@ -80,6 +81,10 @@
     <string name="pro_name">PodlejMądrze Pro</string>
     <string name="pro_description">Jednorazowy zakup daje nielimitowane rośliny i usuwa baner reklamowy.</string>
     <string name="pro_enabled">Pro jest aktywne</string>
+    <string name="try_pro_demo">Wypróbuj demo Pro</string>
+    <string name="pro_demo_title">Demo Pro</string>
+    <string name="pro_demo_sample_garden">To ogród z przykładowymi roślinami. Zmiany znikną po wyjściu z wersji demonstracyjnej.</string>
+    <string name="garden_load_failed">Nie udało się wczytać ogrodu.</string>
     <string name="unlock_pro">Odblokuj Pro</string>
     <string name="restore_pro">Przywróć zakup</string>
     <string name="limit_reached">Osiągnięto limit roślin</string>

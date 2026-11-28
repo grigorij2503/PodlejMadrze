@@ -13,6 +13,12 @@ python tools/generate_plants.py --check
 
 On macOS or Linux, use `./gradlew` and `python3`. The app supports Android 8.0 (API 26) and later. The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Release build
+
+The application ID and Kotlin namespace are `pl.pointblank.podlejmadrze`, following the same `pl.pointblank` prefix as Planszowsky. Android treats the old development package `pl.podlejmadrze.soilsense` as a separate installation with its own local data. [Android application IDs](https://developer.android.com/build/configure-app-module)
+
+Use `:app:bundleRelease` to build the release App Bundle. The release build enables Android Gradle Plugin optimization, which runs R8 with optimized default rules and shrinks unused resources. Keep `app/build/outputs/mapping/release/mapping.txt` with the corresponding release bundle for crash deobfuscation. The default local bundle is unsigned. [R8 configuration](https://developer.android.com/agents/skills/performance/r8-analyzer/references/CONFIGURATION)
+
 ## Architecture
 
 - Compose and Material 3 render light and dark botanical themes. `PlantsViewModel` observes Room flows, sorts the dashboard by the earliest due date, and dispatches user actions through `PlantRepository`. Koin wires the ViewModel, Room, catalogue, reminders, and monetization managers.
@@ -70,11 +76,14 @@ English is the default in `values/strings.xml`. Polish is in `values-pl/` and Ge
 - Free accounts can add six plants. A single anchored adaptive banner sits below the dashboard action and respects system insets. The banner collapses when unavailable. The catalogue, care checks, history, photos and notifications work without network access.
 - At the plant limit, users can choose a rewarded video. One slot is added to the local database only when the AdMob SDK awards the reward. Earned slots are retained across app restarts on the same installation.
 - The Google Play Billing client handles the one-time `unlock_pro` product, including pending purchases, local entitlement, acknowledgement, and restoring from the Play account. Pro removes the dashboard banner and the plant limit. Configure the product in Play Console and verify purchase and restore with a Play-distributed test build. The MVP uses client-side Play information and has no purchase verification server. [Play Billing integration](https://developer.android.com/google/play/billing/integrate)
+- Settings → Plant slots → Try Pro demo opens a separate garden with seven sample plants, unlimited plant slots, and no ads. The demo uses an in-memory Room database and temporary photo storage. Its settings and changes are discarded when the demo ends, and review access works without an account or payment. The main garden retains its own plant records, notifications, and purchase status.
 - Add `admob.appId`, `admob.bannerId`, and `admob.rewardedId` to the ignored root `local.properties` to override Google’s test IDs. The app ID is a manifest placeholder and the two unit IDs are BuildConfig fields. Set up any required regional consent flow before using live AdMob IDs. [Google AdMob test IDs](https://developers.google.com/admob/android/test-ads)
 
 ## Visual assets
 
 The launcher uses a vector droplet with a sprout cutout on a green background. The adaptive icon uses the same silhouette for themed system icons. The README displays the [repository logo](docs/soilsense-logo.svg). [Adaptive icons](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive)
+
+The startup animation matches the Point Blank Studio branding in Planszowsky. The app bundles Orbitron so the branding works offline. [Orbitron source](https://github.com/google/fonts/tree/5026800714d07231937d92eb4cceabf06e05d74e/ofl/orbitron) · [Font license](app/src/main/assets/licenses/orbitron-ofl.txt)
 
 `app/src/main/res/drawable-nodpi/garden_illustration.png` was created with the built-in image generation tool.
 

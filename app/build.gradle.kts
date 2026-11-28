@@ -19,18 +19,26 @@ val bannerId = adId("admob.bannerId", "ca-app-pub-3940256099942544/9214589741", 
 val rewardedId = adId("admob.rewardedId", "ca-app-pub-3940256099942544/5224354917", adUnitPattern)
 
 android {
-    namespace = "pl.podlejmadrze.soilsense"
-    compileSdk = 36
+    namespace = "pl.pointblank.podlejmadrze"
+    compileSdk = 37
 
     defaultConfig {
-        applicationId = "pl.podlejmadrze.soilsense"
+        applicationId = "pl.pointblank.podlejmadrze"
         minSdk = 26
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 37
+        versionCode = 2
+        versionName = "1.1"
         manifestPlaceholders["adMobAppId"] = adAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$bannerId\"")
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$rewardedId\"")
+    }
+
+    buildTypes {
+        release {
+            optimization {
+                enable = true
+            }
+        }
     }
 
     buildFeatures {
@@ -56,6 +64,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.datastore:datastore-preferences:1.3.0")
     implementation("androidx.exifinterface:exifinterface:1.4.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")

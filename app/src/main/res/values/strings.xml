@@ -4,6 +4,10 @@
     <string name="light_preference">Light preference</string>
     <string name="loading_ad">Loading video…</string>
     <string name="app_name">SoilSense</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_url" translatable="false">https://grigorij2503.github.io/PodlejMadrze/privacy/</string>
+    <string name="point_blank_studio" translatable="false">POINT-BLANK STUDIO</string>
+    <string name="point_blank_production" translatable="false">PRODUCTION</string>
     <string name="app_subtitle">An adaptive plant care journal</string>
     <string name="my_plants">My plants</string>
     <string name="settings">Settings</string>
@@ -80,6 +84,10 @@
     <string name="pro_name">SoilSense Pro</string>
     <string name="pro_description">Unlimited plants and no banner ads with one purchase.</string>
     <string name="pro_enabled">Pro is active</string>
+    <string name="try_pro_demo">Try Pro demo</string>
+    <string name="pro_demo_title">Pro demo</string>
+    <string name="pro_demo_sample_garden">This garden starts with sample plants. Changes are discarded when you leave the demo.</string>
+    <string name="garden_load_failed">Could not load the garden.</string>
     <string name="unlock_pro">Unlock Pro</string>
     <string name="restore_pro">Restore purchase</string>
     <string name="limit_reached">Plant limit reached</string>

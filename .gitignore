@@ -30,6 +30,7 @@ release-signing/
 .gradle/
 .kotlin/
 build/
+/app/release/
 captures/
 .externalNativeBuild/
 .cxx/

@@ -25,6 +25,8 @@ python tools/generate_plants.py --check
 
 Na macOS lub Linuksie użyj `./gradlew` i `python3`. APK debug znajdziesz w `app/build/outputs/apk/debug/app-debug.apk`.
 
+Identyfikator aplikacji to `pl.pointblank.podlejmadrze`. Polecenie `:app:bundleRelease` buduje niepodpisany pakiet AAB z obfuskacją R8 i redukcją zasobów. Szczegóły wariantu release są w [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md#release-build).
+
 ## Konfiguracja lokalna
 
 Projekt domyślnie korzysta z testowych identyfikatorów AdMob. Własne wartości `admob.appId`, `admob.bannerId` i `admob.rewardedId` możesz ustawić w ignorowanym przez Git pliku `local.properties`. Produkt `unlock_pro` konfiguruje się w Google Play Console.

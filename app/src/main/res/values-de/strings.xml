@@ -4,6 +4,7 @@
     <string name="light_preference">Lichtbedarf</string>
     <string name="loading_ad">Video wird geladen…</string>
     <string name="app_name">SoilSense</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="app_subtitle">Ein Pflegetagebuch für Zimmerpflanzen</string>
     <string name="my_plants">Meine Pflanzen</string>
     <string name="settings">Einstellungen</string>
@@ -80,6 +81,10 @@
     <string name="pro_name">SoilSense Pro</string>
     <string name="pro_description">Ein einmaliger Kauf für unbegrenzt viele Pflanzen ohne Werbebanner.</string>
     <string name="pro_enabled">Pro ist aktiv</string>
+    <string name="try_pro_demo">Pro-Demo ausprobieren</string>
+    <string name="pro_demo_title">Pro-Demo</string>
+    <string name="pro_demo_sample_garden">Dieser Garten enthält Beispielpflanzen. Änderungen werden beim Verlassen der Demo verworfen.</string>
+    <string name="garden_load_failed">Der Garten konnte nicht geladen werden.</string>
     <string name="unlock_pro">Pro freischalten</string>
     <string name="restore_pro">Kauf wiederherstellen</string>
     <string name="limit_reached">Pflanzenlimit erreicht</string>
